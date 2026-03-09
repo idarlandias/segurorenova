@@ -1,0 +1,4758 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a56db" />
+    <title>Prodelphos Corretora – Gestão de Renovações</title>
+    <link rel="manifest" href="manifest.json" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --primary-deeper: #1e3a8a;
+        --primary-light: #dbeafe;
+        --primary-glow: rgba(37, 99, 235, 0.18);
+        --success: #10b981;
+        --success-light: #d1fae5;
+        --warning: #f59e0b;
+        --warning-light: #fef3c7;
+        --danger: #ef4444;
+        --danger-light: #fee2e2;
+        --orange: #f97316;
+        --orange-light: #ffedd5;
+        --gray: #94a3b8;
+        --gray-light: #f8fafc;
+        --bg: #f1f5f9;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --border-subtle: rgba(0, 0, 0, 0.05);
+        --text: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #64748b;
+        --nav-bg: #0f172a;
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+        --shadow: 0 1px 4px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+        --shadow-md:
+          0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+        --shadow-lg:
+          0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
+        --shadow-primary: 0 4px 14px rgba(37, 99, 235, 0.3);
+        --radius-sm: 8px;
+        --radius: 14px;
+        --radius-lg: 20px;
+        --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; overflow: hidden; }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+      }
+
+      /* ══ SIDEBAR — hamburger overlay ══ */
+      .sidebar {
+        position: fixed; left: 0; top: 0;
+        width: 260px;
+        background: var(--nav-bg);
+        display: flex; flex-direction: column;
+        height: 100vh; overflow-y: auto;
+        border-right: 1px solid rgba(255,255,255,.06);
+        z-index: 400;
+        transform: translateX(-100%);
+        transition: transform .28s cubic-bezier(.4,0,.2,1);
+        box-shadow: 4px 0 32px rgba(0,0,0,.35);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop {
+        display: none; position: fixed; inset: 0;
+        background: rgba(15,23,42,.45); z-index: 399;
+        backdrop-filter: blur(2px);
+        animation: fadeIn .2s var(--ease);
+      }
+      .sidebar-backdrop.open { display: block; }
+      .btn-hamburger {
+        background: none; border: none; cursor: pointer;
+        color: var(--text-muted); padding: 6px 8px; border-radius: 8px;
+        font-size: 18px; display: flex; align-items: center; justify-content: center;
+        transition: all .15s var(--ease); flex-shrink: 0;
+      }
+      .btn-hamburger:hover { background: var(--primary-light); color: var(--primary); }
+      .sb-brand {
+        padding: 20px 18px;
+        display: flex; align-items: center; gap: 12px;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+        flex-shrink: 0;
+      }
+      .sb-logo {
+        width: 38px; height: 38px; border-radius: 10px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 18px; box-shadow: 0 2px 10px rgba(37,99,235,.45); flex-shrink: 0;
+      }
+      .sb-brand-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+      .sb-brand-name { color: #fff; font-size: 13.5px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .sb-brand-sub  { color: rgba(255,255,255,.35); font-size: 9.5px; text-transform: uppercase; letter-spacing: .8px; }
+
+      .sb-period {
+        padding: 14px 16px 12px;
+        border-bottom: 1px solid rgba(255,255,255,.06); flex-shrink: 0;
+      }
+      .sb-period-label {
+        font-size: 9.5px; font-weight: 700; color: rgba(255,255,255,.3);
+        text-transform: uppercase; letter-spacing: .8px;
+        margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+      }
+      .sb-period-controls { display: flex; gap: 6px; }
+      .sb-period-controls select {
+        flex: 1; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+        color: #fff; border-radius: 8px; padding: 7px 6px;
+        font-size: 12px; font-weight: 600; outline: none; cursor: pointer;
+        font-family: 'Inter', sans-serif; transition: background .2s;
+      }
+      .sb-period-controls select:hover { background: rgba(255,255,255,.13); }
+      .sb-period-controls select option { background: #1e293b; color: #fff; }
+
+      .sb-section-label {
+        font-size: 9px; font-weight: 700; color: rgba(255,255,255,.25);
+        text-transform: uppercase; letter-spacing: 1.1px; padding: 16px 18px 6px;
+      }
+      .sb-nav { flex: 1; padding: 4px 10px 8px; }
+      .nav-item {
+        width: 100%; background: transparent; border: none;
+        color: rgba(255,255,255,.5); text-align: left;
+        padding: 10px 11px; border-radius: 10px;
+        display: flex; align-items: center; gap: 11px;
+        font-size: 13px; font-weight: 500; cursor: pointer;
+        transition: all .16s var(--ease); margin-bottom: 2px;
+        font-family: 'Inter', sans-serif; letter-spacing: .01em;
+      }
+      .nav-item i { width: 18px; text-align: center; font-size: 14px; flex-shrink: 0; opacity: .8; }
+      .nav-item .nav-label { flex: 1; }
+      .nav-item:hover { background: rgba(255,255,255,.08); color: rgba(255,255,255,.88); }
+      .nav-item.active {
+        background: rgba(37,99,235,.22); color: #e0eaff; font-weight: 700;
+        box-shadow: inset 0 0 0 1px rgba(37,99,235,.35);
+      }
+      .nav-item.active i { color: #93c5fd; opacity: 1; }
+      .sb-badge {
+        background: var(--primary); color: #fff;
+        font-size: 9.5px; font-weight: 800;
+        padding: 2px 6px; border-radius: 10px; min-width: 20px; text-align: center;
+      }
+
+      .sb-divider { height: 1px; background: rgba(255,255,255,.07); margin: 8px 10px; }
+      .sb-footer {
+        padding: 14px 18px;
+        border-top: 1px solid rgba(255,255,255,.07);
+        color: rgba(255,255,255,.2); font-size: 11px; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+
+      /* ══ APP BODY ══ */
+      .app-body { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; min-width: 0; }
+
+      /* ══ APP HEADER ══ */
+      .app-header {
+        height: 58px; background: #fff;
+        border-bottom: 1px solid var(--border);
+        display: flex; align-items: center; padding: 0 28px;
+        justify-content: space-between;
+        box-shadow: 0 1px 0 var(--border), 0 2px 8px rgba(0,0,0,.04);
+        flex-shrink: 0; z-index: 50;
+      }
+      .header-title {
+        display: flex; align-items: center; gap: 10px;
+        font-size: 17px; font-weight: 800; color: var(--text); letter-spacing: -.3px;
+      }
+      .header-title i { color: var(--primary); font-size: 17px; }
+      .header-actions { display: flex; align-items: center; gap: 8px; }
+
+      .btn-notif {
+        background: var(--gray-light); border: 1px solid var(--border); color: var(--text-muted);
+        width: 38px; height: 38px; border-radius: 9px; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        position: relative; transition: all .2s var(--ease);
+      }
+      .btn-notif:hover { background: var(--primary-light); color: var(--primary); border-color: #bfdbfe; }
+      .notif-badge {
+        position: absolute; top: -4px; right: -4px;
+        background: #ef4444; color: #fff; font-size: 9px; font-weight: 800;
+        min-width: 16px; height: 16px; border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+        padding: 0 3px; border: 2px solid #fff; letter-spacing: 0;
+      }
+      .btn-add-nav {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: #fff; border: none;
+        padding: 9px 18px; border-radius: var(--radius-sm); font-weight: 600; font-size: 13.5px;
+        cursor: pointer; display: flex; align-items: center; gap: 7px;
+        transition: all .2s var(--ease); box-shadow: 0 2px 8px rgba(37,99,235,.35); letter-spacing: .01em;
+      }
+      .btn-add-nav:hover { transform: translateY(-1px); box-shadow: var(--shadow-primary); }
+
+      /* ══ MAIN ══ */
+      .app-main {
+        flex: 1; overflow-y: auto;
+        padding: 28px;
+        background: var(--bg);
+        background-image: radial-gradient(circle, rgba(148,163,184,.16) 1px, transparent 1px);
+        background-size: 26px 26px;
+      }
+      .tab-pane {
+        display: none;
+      }
+      .tab-pane.active {
+        display: block;
+        animation: fadeIn 0.2s var(--ease);
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ══ STAT CARDS ══ */
+      .stat-card {
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px 24px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        cursor: pointer;
+        border: 1.5px solid var(--border-subtle);
+        transition: all 0.2s var(--ease);
+      }
+      .stat-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px);
+        border-color: rgba(37, 99, 235, 0.12);
+      }
+      .stat-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+      }
+      .stat-icon.blue {
+        background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+        color: var(--primary);
+      }
+      .stat-icon.green {
+        background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+        color: var(--success);
+      }
+      .stat-icon.orange {
+        background: linear-gradient(135deg, #ffedd5, #fed7aa);
+        color: var(--orange);
+      }
+      .stat-icon.red {
+        background: linear-gradient(135deg, #fee2e2, #fecaca);
+        color: var(--danger);
+      }
+      .stat-icon.yellow {
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        color: var(--warning);
+      }
+      .stat-icon.gray {
+        background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+        color: var(--gray);
+      }
+      .stat-value {
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.5px;
+        color: var(--text);
+      }
+      .stat-label {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-top: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .stat-card.active {
+        border-color: var(--primary);
+        box-shadow:
+          0 0 0 3px var(--primary-glow),
+          var(--shadow);
+      }
+      .stat-card.active-red {
+        border-color: var(--danger);
+        box-shadow:
+          0 0 0 3px rgba(239, 68, 68, 0.14),
+          var(--shadow);
+      }
+      .stat-card.active-orange {
+        border-color: var(--orange);
+        box-shadow:
+          0 0 0 3px rgba(249, 115, 22, 0.14),
+          var(--shadow);
+      }
+      .stat-card.active-yellow {
+        border-color: var(--warning);
+        box-shadow:
+          0 0 0 3px rgba(245, 158, 11, 0.14),
+          var(--shadow);
+      }
+      .stat-card.active-green {
+        border-color: var(--success);
+        box-shadow:
+          0 0 0 3px rgba(16, 185, 129, 0.14),
+          var(--shadow);
+      }
+      .stat-card.active-gray {
+        border-color: var(--gray);
+        box-shadow:
+          0 0 0 3px rgba(148, 163, 184, 0.2),
+          var(--shadow);
+      }
+
+      /* ══ SECTION TITLE ══ */
+      .section-title {
+        font-size: 15.5px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        letter-spacing: -0.1px;
+      }
+
+      /* ══ DASHBOARD MINI-TABLE ══ */
+      .dash-table-wrap {
+        overflow-x: auto;
+      }
+      .dash-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .dash-table thead th {
+        background: #f8fafc;
+        padding: 11px 14px;
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      .dash-table tbody tr {
+        border-bottom: 1px solid #f1f5f9;
+        transition: background 0.12s var(--ease);
+      }
+      .dash-table tbody tr:hover {
+        background: #f8fafc;
+      }
+      .dash-table tbody tr:last-child {
+        border-bottom: none;
+      }
+      .dash-table td {
+        padding: 11px 14px;
+        vertical-align: middle;
+      }
+      .dash-action-btns {
+        display: flex;
+        gap: 3px;
+        flex-wrap: wrap;
+      }
+
+      /* ══ ALERT CARDS ══ */
+      .alert-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border-left: 4px solid;
+        border-top: 1px solid var(--border-subtle);
+        border-right: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+        transition: all 0.2s var(--ease);
+        margin-bottom: 8px;
+      }
+      .alert-card:hover {
+        box-shadow: var(--shadow-md);
+        cursor: pointer;
+        transform: translateX(3px);
+      }
+      .alert-card.vencida {
+        border-left-color: #7f1d1d;
+        background: #fff8f8;
+      }
+      .alert-card.critica {
+        border-left-color: var(--danger);
+      }
+      .alert-card.urgente {
+        border-left-color: var(--orange);
+      }
+      .alert-card.atencao {
+        border-left-color: var(--warning);
+      }
+      .alert-dias {
+        font-size: 22px;
+        font-weight: 800;
+        min-width: 56px;
+        text-align: center;
+      }
+      .alert-card.vencida .alert-dias {
+        color: #7f1d1d;
+      }
+      .alert-card.critica .alert-dias {
+        color: var(--danger);
+      }
+      .alert-card.urgente .alert-dias {
+        color: var(--orange);
+      }
+      .alert-card.atencao .alert-dias {
+        color: var(--warning);
+      }
+      .alert-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .alert-cliente {
+        font-weight: 700;
+        font-size: 13.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .alert-meta {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+      .alert-badge {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 20px;
+      }
+
+      /* ══ TABLE CARD ══ */
+      .table-card {
+        background: #fff;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        border: 1px solid var(--border-subtle);
+      }
+      .table-toolbar {
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        background: #fdfdfe;
+      }
+      .search-box {
+        flex: 1;
+        min-width: 200px;
+        position: relative;
+      }
+      .search-box input {
+        width: 100%;
+        padding: 9px 14px 9px 38px;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-size: 13.5px;
+        outline: none;
+        transition: all 0.2s var(--ease);
+        font-family: "Inter", sans-serif;
+        background: #fff;
+      }
+      .search-box input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-glow);
+      }
+      .search-box i {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+      .filter-select {
+        padding: 9px 13px;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-size: 13.5px;
+        outline: none;
+        font-family: "Inter", sans-serif;
+        background: #fff;
+        cursor: pointer;
+        min-width: 138px;
+        transition: border 0.2s;
+      }
+      .filter-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-glow);
+      }
+
+      .scroll-x {
+        width: 100%;
+        overflow: auto;
+        max-height: calc(100vh - 270px);
+        padding-bottom: 8px; /* space for scrollbar */
+      }
+      /* Optional: style the scrollbar for webkit browsers */
+      .scroll-x::-webkit-scrollbar {
+        height: 8px;
+        width: 8px;
+      }
+      .scroll-x::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 4px;
+      }
+      .scroll-x::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+      }
+      .scroll-x::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+
+      /* ══ DATA TABLE ══ */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .data-table thead th {
+        background: #f8fafc;
+        padding: 11px 15px;
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        box-shadow: 0 1px 0 var(--border); /* Adds bottom border even while sticky */
+      }
+      .data-table tbody tr {
+        border-bottom: 1px solid #f1f5f9;
+        transition: background 0.12s var(--ease);
+      }
+      .data-table tbody tr:hover {
+        background: #f8fafc;
+      }
+      .data-table tbody tr:last-child {
+        border-bottom: none;
+      }
+      .data-table td {
+        padding: 13px 15px;
+        font-size: 13px;
+        vertical-align: middle;
+      }
+      .data-table .td-cliente {
+        font-weight: 700;
+        font-size: 13px;
+        max-width: 180px;
+      }
+      .data-table .td-item {
+        color: var(--text-muted);
+        font-size: 12px;
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .row-vencida td:first-child {
+        border-left: 3px solid #7f1d1d;
+      }
+      .row-critica td:first-child {
+        border-left: 3px solid var(--danger);
+      }
+      .row-urgente td:first-child {
+        border-left: 3px solid var(--orange);
+      }
+      .row-atencao td:first-child {
+        border-left: 3px solid var(--warning);
+      }
+
+      /* ══ BADGES ══ */
+      .badge-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+        letter-spacing: 0.15px;
+        border: 1px solid transparent;
+      }
+      .badge-pendente {
+        background: #f1f5f9;
+        color: #475569;
+        border-color: #e2e8f0;
+      }
+      .badge-calculado {
+        background: #fef9c3;
+        color: #854d0e;
+        border-color: #fde68a;
+      }
+      .badge-transmitido {
+        background: #dbeafe;
+        color: #1d4ed8;
+        border-color: #bfdbfe;
+      }
+      .badge-emitido {
+        background: #d1fae5;
+        color: #065f46;
+        border-color: #a7f3d0;
+      }
+      .badge-cancelado {
+        background: #fee2e2;
+        color: #991b1b;
+        border-color: #fecaca;
+      }
+
+      .badge-dias {
+        display: inline-block;
+        padding: 4px 11px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        min-width: 64px;
+        text-align: center;
+        letter-spacing: 0.1px;
+      }
+      .dias-vencida {
+        background: #fee2e2;
+        color: #7f1d1d;
+      }
+      .dias-critica {
+        background: var(--danger-light);
+        color: var(--danger);
+      }
+      .dias-urgente {
+        background: var(--orange-light);
+        color: var(--orange);
+      }
+      .dias-atencao {
+        background: var(--warning-light);
+        color: var(--warning);
+      }
+      .dias-normal {
+        background: var(--success-light);
+        color: var(--success);
+      }
+
+      /* ══ ACTION BUTTONS ══ */
+      .action-btns {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .btn-status {
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 0.15s var(--ease);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+        letter-spacing: 0.1px;
+      }
+      .btn-calc {
+        background: #fef9c3;
+        color: #854d0e;
+        border-color: #fde68a;
+      }
+      .btn-calc:hover,
+      .btn-calc.active {
+        background: var(--warning);
+        color: #fff;
+        border-color: var(--warning);
+      }
+      .btn-trans {
+        background: #dbeafe;
+        color: #1d4ed8;
+        border-color: #bfdbfe;
+      }
+      .btn-trans:hover,
+      .btn-trans.active {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+      .btn-emit {
+        background: #d1fae5;
+        color: #065f46;
+        border-color: #a7f3d0;
+      }
+      .btn-emit:hover,
+      .btn-emit.active {
+        background: var(--success);
+        color: #fff;
+        border-color: var(--success);
+      }
+      .btn-cancel {
+        background: #fee2e2;
+        color: #991b1b;
+        border-color: #fecaca;
+      }
+      .btn-cancel:hover,
+      .btn-cancel.active {
+        background: var(--danger);
+        color: #fff;
+        border-color: var(--danger);
+      }
+      .btn-edit-row,
+      .btn-del-row {
+        background: #f8fafc;
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        transition: all 0.15s var(--ease);
+      }
+      .btn-edit-row:hover {
+        background: var(--primary-light);
+        color: var(--primary);
+        border-color: #bfdbfe;
+      }
+      .btn-del-row:hover {
+        background: var(--danger-light);
+        color: var(--danger);
+        border-color: #fecaca;
+      }
+
+      /* ══ IMPORT / DROP ZONE ══ */
+      .drop-zone {
+        border: 2px dashed var(--border);
+        border-radius: var(--radius);
+        padding: 64px 40px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.25s var(--ease);
+        background: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .drop-zone::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          var(--primary-light) 0%,
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.3s var(--ease);
+      }
+      .drop-zone:hover::before,
+      .drop-zone.drag-over::before {
+        opacity: 1;
+      }
+      .drop-zone:hover,
+      .drop-zone.drag-over {
+        border-color: var(--primary);
+        border-style: solid;
+      }
+      .drop-zone i {
+        font-size: 52px;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+        display: block;
+        position: relative;
+      }
+      .drop-zone:hover i,
+      .drop-zone.drag-over i {
+        color: var(--primary);
+      }
+      .drop-zone h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        position: relative;
+      }
+      .drop-zone p {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin: 0;
+        position: relative;
+      }
+
+      /* ══ MODAL ══ */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        padding: 20px;
+        backdrop-filter: blur(4px);
+      }
+      .modal-box {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        box-shadow:
+          0 25px 80px rgba(0, 0, 0, 0.22),
+          0 8px 24px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        max-width: 720px;
+        max-height: 92vh;
+        overflow-y: auto;
+        animation: slideUp 0.25s var(--ease);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .modal-header {
+        padding: 22px 28px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        background: #fff;
+        z-index: 1;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      }
+      .modal-header h2 {
+        font-size: 18px;
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: -0.2px;
+      }
+      .modal-close {
+        background: #f1f5f9;
+        border: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s var(--ease);
+        color: var(--text-muted);
+      }
+      .modal-close:hover {
+        background: var(--danger-light);
+        color: var(--danger);
+      }
+      .modal-body {
+        padding: 28px;
+      }
+      .modal-footer {
+        padding: 18px 28px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        background: #fdfdfe;
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      }
+
+      /* ══ FORM ══ */
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .form-grid .full {
+        grid-column: 1 / -1;
+      }
+      .form-label {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+        display: block;
+        letter-spacing: 0.2px;
+        text-transform: uppercase;
+      }
+      .form-control-custom {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        font-family: "Inter", sans-serif;
+        outline: none;
+        transition: all 0.2s var(--ease);
+        background: #fff;
+        color: var(--text);
+      }
+      .form-control-custom:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-glow);
+      }
+      .form-hint {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 5px;
+      }
+
+      /* ══ BUTTONS ══ */
+      .btn-primary-custom {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-dark) 100%
+        );
+        color: #fff;
+        border: none;
+        padding: 10px 22px;
+        border-radius: var(--radius-sm);
+        font-weight: 700;
+        font-size: 13.5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s var(--ease);
+        font-family: "Inter", sans-serif;
+        box-shadow:
+          0 1px 3px rgba(37, 99, 235, 0.25),
+          0 2px 8px rgba(37, 99, 235, 0.15);
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+      .btn-primary-custom:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-primary);
+      }
+      .btn-primary-custom:active {
+        transform: translateY(0);
+      }
+      .btn-primary-custom:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .btn-secondary-custom {
+        background: #fff;
+        color: var(--text-secondary);
+        border: 1.5px solid var(--border);
+        padding: 10px 22px;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        font-size: 13.5px;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        transition: all 0.2s var(--ease);
+        white-space: nowrap;
+      }
+      .btn-secondary-custom:hover {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+      }
+      .btn-danger-custom {
+        background: linear-gradient(135deg, var(--danger) 0%, #b91c1c 100%);
+        color: #fff;
+        border: none;
+        padding: 10px 22px;
+        border-radius: var(--radius-sm);
+        font-weight: 700;
+        font-size: 13.5px;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        transition: all 0.2s var(--ease);
+      }
+      .btn-danger-custom:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+      }
+
+      /* ══ TOAST ══ */
+      .toast-container {
+        position: fixed;
+        top: 76px;
+        right: 20px;
+        z-index: 3000;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .toast {
+        background: #0f172a;
+        color: #fff;
+        padding: 13px 16px;
+        border-radius: 12px;
+        font-size: 13.5px;
+        min-width: 290px;
+        max-width: 380px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        box-shadow:
+          0 8px 24px rgba(0, 0, 0, 0.2),
+          0 2px 8px rgba(0, 0, 0, 0.12);
+        animation: slideLeft 0.3s var(--ease);
+        pointer-events: auto;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      @keyframes slideLeft {
+        from {
+          opacity: 0;
+          transform: translateX(48px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .toast.success {
+        background: #064e3b;
+        border-color: rgba(16, 185, 129, 0.2);
+      }
+      .toast.error {
+        background: #7f1d1d;
+        border-color: rgba(239, 68, 68, 0.2);
+      }
+      .toast.warning {
+        background: #78350f;
+        border-color: rgba(245, 158, 11, 0.2);
+      }
+      .toast-close {
+        margin-left: auto;
+        cursor: pointer;
+        opacity: 0.6;
+        transition: opacity 0.15s;
+      }
+      .toast-close:hover {
+        opacity: 1;
+      }
+
+      /* ══ IMPORT PREVIEW ══ */
+      .import-preview {
+        overflow-x: auto;
+      }
+      .preview-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      .preview-table th {
+        background: #f8fafc;
+        padding: 8px 11px;
+        border: 1px solid var(--border);
+        font-weight: 700;
+        white-space: nowrap;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--text-muted);
+      }
+      .preview-table td {
+        padding: 7px 11px;
+        border: 1px solid #f1f5f9;
+      }
+      .preview-table tr:nth-child(even) td {
+        background: #fbfcfd;
+      }
+      .preview-row-new td:first-child {
+        border-left: 3px solid var(--success);
+      }
+      .preview-row-dup td:first-child {
+        border-left: 3px solid var(--warning);
+      }
+
+      /* ══ EMPTY STATE ══ */
+      .empty-state {
+        text-align: center;
+        padding: 64px 20px;
+        color: var(--text-muted);
+      }
+      .empty-state i {
+        font-size: 46px;
+        margin-bottom: 16px;
+        opacity: 0.2;
+        display: block;
+      }
+      .empty-state h3 {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--text-secondary);
+      }
+
+      /* ══ RESPONSIVE ══ */
+      @media (max-width: 768px) {
+        .sidebar { width: 64px; min-width: 64px; }
+        .sb-brand-text, .sb-period, .sb-section-label, .nav-label, .sb-badge, .sb-footer span:last-child { display: none; }
+        .sb-brand { padding: 16px 12px; justify-content: center; }
+        .nav-item { padding: 12px; justify-content: center; gap: 0; border-radius: 8px; }
+        .app-header { padding: 0 16px; }
+        .app-main { padding: 16px; }
+        .form-grid { grid-template-columns: 1fr; }
+        .action-btns { flex-direction: column; }
+        .stat-value { font-size: 26px; }
+        .btn-add-nav span { display: none; }
+      }
+      @media (max-width: 480px) {
+        .data-table {
+          font-size: 12px;
+        }
+        .data-table td,
+        .data-table th {
+          padding: 8px;
+        }
+      }
+
+      /* ══ MISC ══ */
+      .divider {
+        height: 1px;
+        background: var(--border);
+        margin: 20px 0;
+      }
+      .text-muted-sm {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      .currency {
+        font-weight: 700;
+        color: var(--text);
+      }
+      .scroll-x {
+        overflow-x: auto;
+      }
+      .urgency-legend {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        font-size: 12px;
+      }
+      .urgency-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 4px;
+      }
+      .no-wrap {
+        white-space: nowrap;
+      }
+      hr {
+        border-color: var(--border);
+        margin: 20px 0;
+      }
+      .count-badge {
+        background: var(--primary-light);
+        color: var(--primary);
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 20px;
+        margin-left: 6px;
+        border: 1px solid #bfdbfe;
+      }
+      .count-badge.red {
+        background: var(--danger-light);
+        color: var(--danger);
+        border-color: #fecaca;
+      }
+
+      /* ── Aba Clientes ── */
+      .badge-ativo {
+        background: var(--success-light);
+        color: var(--success);
+      }
+      .badge-inativo {
+        background: #f3f4f6;
+        color: #6b7280;
+      }
+      .client-import-bar {
+        padding: 14px 20px;
+        background: #eff6ff;
+        border-bottom: 1px solid #bfdbfe;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .client-preview-wrap {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        background: #f8fafc;
+      }
+      .client-preview-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ═══════════ NAVBAR ═══════════ -->
+    <!-- backdrop para fechar o menu ao clicar fora -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+
+    <!-- ═══════════ SIDEBAR ═══════════ -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Brand -->
+      <div class="sb-brand">
+        <div class="sb-logo">🛡️</div>
+        <div class="sb-brand-text">
+          <span class="sb-brand-name">Prodelphos Corretora</span>
+          <span class="sb-brand-sub">Gestão de Renovações</span>
+        </div>
+      </div>
+
+      <!-- Period selector -->
+      <div class="sb-period">
+        <div class="sb-period-label"><i class="fas fa-calendar-alt"></i> Período</div>
+        <div class="sb-period-controls">
+          <select id="selectMonth" onchange="changePeriod()">
+            <option value="01">Jan</option><option value="02">Fev</option>
+            <option value="03">Mar</option><option value="04">Abr</option>
+            <option value="05">Mai</option><option value="06">Jun</option>
+            <option value="07">Jul</option><option value="08">Ago</option>
+            <option value="09">Set</option><option value="10">Out</option>
+            <option value="11">Nov</option><option value="12">Dez</option>
+          </select>
+          <select id="selectYear" onchange="changePeriod()">
+            <option value="2025">2025</option>
+            <option value="2026" selected>2026</option>
+            <option value="2027">2027</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="sb-section-label">Menu</div>
+      <nav class="sb-nav">
+        <button class="nav-item active" id="tab-btn-home" onclick="showTab('tab-home')">
+          <i class="fas fa-home"></i>
+          <span class="nav-label">Início</span>
+        </button>
+        <button class="nav-item" id="tab-btn-dashboard" onclick="showTab('tab-dashboard')">
+          <i class="fas fa-chart-pie"></i>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" id="tab-btn-renovacoes" onclick="showTab('tab-renovacoes')">
+          <i class="fas fa-file-signature"></i>
+          <span class="nav-label">Renovações</span>
+          <span class="sb-badge" id="tabBadgeRenovacoes">0</span>
+        </button>
+        <button class="nav-item" id="tab-btn-importar" onclick="showTab('tab-importar')">
+          <i class="fas fa-file-excel"></i>
+          <span class="nav-label">Importar Excel</span>
+        </button>
+        <div class="sb-divider"></div>
+        <button class="nav-item" id="tab-btn-clientes" onclick="showTab('tab-clientes')">
+          <i class="fas fa-users"></i>
+          <span class="nav-label">Clientes</span>
+          <span class="sb-badge" id="tabBadgeClientes" style="display:none">0</span>
+        </button>
+      </nav>
+
+      <!-- Footer -->
+      <div class="sb-footer">
+        <span><i class="fas fa-circle" style="font-size:7px;color:#22c55e;margin-right:5px"></i>Online</span>
+        <span>v1.0 · 2026</span>
+      </div>
+    </aside>
+
+    <!-- ═══════════ APP BODY ═══════════ -->
+    <div class="app-body">
+
+      <!-- Header -->
+      <header class="app-header">
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="btn-hamburger" id="btnHamburger" onclick="toggleSidebar()" title="Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="header-title" id="headerTitle">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn-notif" id="btnNotifBell" title="Alertas de renovação" onclick="openNotifPanel()">
+            <i class="fas fa-bell"></i>
+            <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+          </button>
+          <button class="btn-add-nav" onclick="openClientModal()">
+            <i class="fas fa-plus"></i> <span>Nova Apólice</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main content -->
+      <main class="app-main">
+
+      <!-- ── HOME ── -->
+      <div class="tab-pane active" id="tab-home">
+        <div style="margin-bottom:28px">
+          <h2 style="font-size:24px;font-weight:800;color:var(--text);margin:0 0 4px">👋 Boas-vindas!</h2>
+          <p style="color:var(--text-muted);margin:0;font-size:14px">Aqui está o panorama das suas renovações mais urgentes para ação imediata.</p>
+        </div>
+        <div class="table-card">
+          <div class="table-toolbar" style="justify-content:space-between">
+            <h3 class="section-title" style="margin:0;font-size:14px">
+              <i class="fas fa-exclamation-triangle" style="color:var(--danger)"></i> Próximos 10 Clientes a Vencer / Vencidos
+            </h3>
+            <button class="btn-secondary-custom" style="font-size:12px;padding:6px 14px" onclick="showTab('tab-renovacoes')">
+              Ver todos <i class="fas fa-arrow-right ms-1"></i>
+            </button>
+          </div>
+          <div class="scroll-x">
+            <table class="data-table" id="homeNextExpiringTable">
+              <thead>
+                <tr>
+                  <th>Vigência Final</th>
+                  <th>Dias</th>
+                  <th>Cliente</th>
+                  <th>Seguradora / Ramo</th>
+                  <th>Prêmio</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="homeTableBody">
+                <tr><td colspan="7" class="empty-state">
+                  <i class="fas fa-check-circle"></i>
+                  <h3>Nenhuma renovação urgente</h3>
+                  <p>Todas as apólices estão em dia!</p>
+                </td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- /tab-home -->
+
+      <!-- ── DASHBOARD ── -->
+      <div class="tab-pane" id="tab-dashboard">
+        <!-- Stats cards — clicáveis como botões de navegação -->
+        <div class="row g-3 mb-4" id="statsGrid">
+          <div class="col-6 col-md-4 col-xl-2">
+            <div
+              class="stat-card active"
+              id="sc-total"
+              onclick="filterDashboard('total')"
+              title="Ver todas as apólices"
+            >
+              <div class="stat-icon blue">
+                <i class="fas fa-file-contract"></i>
+              </div>
+              <div>
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-label">Total de Apólices</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2">
+            <div
+              class="stat-card"
+              id="sc-vencidas"
+              onclick="filterDashboard('vencidas')"
+              title="Ver apólices vencidas"
+            >
+              <div class="stat-icon red">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div>
+                <div class="stat-value" id="statVencidas">0</div>
+                <div class="stat-label">Vencidas</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2">
+            <div
+              class="stat-card"
+              id="sc-urgentes"
+              onclick="filterDashboard('urgentes')"
+              title="Ver renovações em até 15 dias"
+            >
+              <div class="stat-icon orange"><i class="fas fa-fire"></i></div>
+              <div>
+                <div class="stat-value" id="statUrgentes">0</div>
+                <div class="stat-label">≤ 15 dias</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2">
+            <div
+              class="stat-card"
+              id="sc-calculado"
+              onclick="filterDashboard('calculado')"
+              title="Ver apólices calculadas"
+            >
+              <div class="stat-icon yellow">
+                <i class="fas fa-calculator"></i>
+              </div>
+              <div>
+                <div class="stat-value" id="statCalculado">0</div>
+                <div class="stat-label">Calculadas</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2">
+            <div
+              class="stat-card"
+              id="sc-emitido"
+              onclick="filterDashboard('emitido')"
+              title="Ver apólices emitidas"
+            >
+              <div class="stat-icon green">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <div>
+                <div class="stat-value" id="statEmitido">0</div>
+                <div class="stat-label">Emitidas</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2">
+            <div
+              class="stat-card"
+              id="sc-cancelado"
+              onclick="filterDashboard('cancelado')"
+              title="Ver apólices canceladas"
+            >
+              <div class="stat-icon gray"><i class="fas fa-ban"></i></div>
+              <div>
+                <div class="stat-value" id="statCancelado">0</div>
+                <div class="stat-label">Canceladas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel dinâmico filtrado pelos cards -->
+        <div class="row g-4">
+          <div class="col-lg-9">
+            <!-- Título dinâmico -->
+            <div class="section-title" id="dashPanelTitle">
+              <i
+                class="fas fa-file-contract text-primary"
+                id="dashPanelIcon"
+              ></i>
+              <span id="dashPanelLabel">Todas as Apólices</span>
+              <span class="count-badge" id="dashPanelCount">0</span>
+            </div>
+            <!-- Mini-tabela filtrada -->
+            <div class="table-card" style="overflow: auto">
+              <div class="dash-table-wrap">
+                <table class="dash-table">
+                  <thead>
+                    <tr>
+                      <th>Vigência</th>
+                      <th>Dias</th>
+                      <th>Cliente</th>
+                      <th>Seguradora / Ramo</th>
+                      <th>Prêmio</th>
+                      <th>Status</th>
+                      <th style="min-width: 130px"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashTableBody"></tbody>
+                </table>
+              </div>
+              <div
+                style="
+                  padding: 10px 16px;
+                  font-size: 12px;
+                  color: var(--text-muted);
+                  border-top: 1px solid var(--border);
+                "
+                id="dashTableFooter"
+              ></div>
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <div class="section-title">
+              <i class="fas fa-chart-bar text-primary"></i> Por Seguradora
+            </div>
+            <div class="table-card" style="padding: 14px; overflow: visible">
+              <div id="seguradoraChart">
+                <div class="empty-state" style="padding: 20px">
+                  <i class="fas fa-chart-bar"></i>
+                  <p>Sem dados ainda</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 section-title">
+              <i class="fas fa-tags text-primary"></i> Por Ramo
+            </div>
+            <div class="table-card" style="padding: 14px; overflow: visible">
+              <div id="ramoChart">
+                <div class="empty-state" style="padding: 20px">
+                  <i class="fas fa-tags"></i>
+                  <p>Sem dados ainda</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /tab-dashboard -->
+
+      <!-- ── RENOVAÇÕES ── -->
+      <div class="tab-pane" id="tab-renovacoes">
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Buscar cliente, seguradora, item…"
+                oninput="renderTable()"
+              />
+            </div>
+            <select
+              class="filter-select"
+              id="filterStatus"
+              onchange="renderTable()"
+            >
+              <option value="">Todos os status</option>
+              <option value="pendente">Pendente</option>
+              <option value="calculado">Calculado</option>
+              <option value="transmitido">Transmitido</option>
+              <option value="emitido">Emitido</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+            <select
+              class="filter-select"
+              id="filterUrgency"
+              onchange="renderTable()"
+            >
+              <option value="">Todas as vigências</option>
+              <option value="vencida">Vencidas</option>
+              <option value="critica">Crítico (1 dia)</option>
+              <option value="urgente">Urgente (≤5 dias)</option>
+              <option value="atencao">Atenção (≤15 dias)</option>
+              <option value="normal">Normal</option>
+            </select>
+            <select
+              class="filter-select"
+              id="filterSeguradora"
+              onchange="renderTable()"
+            >
+              <option value="">Todas seguradoras</option>
+            </select>
+            <select
+              class="filter-select"
+              id="filterRamo"
+              onchange="renderTable()"
+            >
+              <option value="">Todos os ramos</option>
+            </select>
+            <button class="btn-primary-custom" onclick="openClientModal()">
+              <i class="fas fa-plus"></i> Novo
+            </button>
+            <button
+              class="btn-secondary-custom"
+              style="background: #8b5cf6; color: white; border: none"
+              onclick="document.getElementById('pdfUpload').click()"
+              title="Ler dados de um PDF usando IA"
+            >
+              <i class="fas fa-magic"></i> Ler PDF
+            </button>
+            <input
+              type="file"
+              id="pdfUpload"
+              accept="application/pdf"
+              style="display: none"
+              onchange="handlePdfUpload(event)"
+            />
+            <button
+              class="btn-secondary-custom"
+              onclick="exportCSV()"
+              title="Exportar CSV"
+            >
+              <i class="fas fa-download"></i>
+            </button>
+          </div>
+
+          <div class="scroll-x">
+            <table class="data-table" id="mainTable">
+              <thead>
+                <tr>
+                  <th
+                    onclick="sortTable('vigenciaFinal')"
+                    style="cursor: pointer"
+                  >
+                    Vigência Final <i class="fas fa-sort fa-xs"></i>
+                  </th>
+                  <th>Dias</th>
+                  <th onclick="sortTable('cliente')" style="cursor: pointer">
+                    Cliente <i class="fas fa-sort fa-xs"></i>
+                  </th>
+                  <th>Seguradora</th>
+                  <th>Ramo</th>
+                  <th>Item</th>
+                  <th>Prêmio</th>
+                  <th>Vendedor</th>
+                  <th>Status</th>
+                  <th style="min-width: 210px">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <tr>
+                  <td colspan="10" class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h3>Nenhuma apólice cadastrada</h3>
+                    <p>Importe uma planilha ou adicione manualmente.</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div
+            class="table-toolbar"
+            style="
+              padding: 10px 20px;
+              font-size: 13px;
+              color: var(--text-muted);
+            "
+          >
+            <span id="tableCount">0 registros</span>
+            <div class="ms-auto urgency-legend">
+              <span
+                ><span class="urgency-dot" style="background: #7f1d1d"></span
+                >Vencida</span
+              >
+              <span
+                ><span class="urgency-dot" style="background: #dc2626"></span>1
+                dia</span
+              >
+              <span
+                ><span class="urgency-dot" style="background: #ea580c"></span>≤5
+                dias</span
+              >
+              <span
+                ><span class="urgency-dot" style="background: #d97706"></span
+                >≤15 dias</span
+              >
+              <span
+                ><span class="urgency-dot" style="background: #059669"></span
+                >Normal</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /tab-renovacoes -->
+
+      <!-- ── IMPORTAR ── -->
+      <div class="tab-pane" id="tab-importar">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="section-title">
+              <i class="fas fa-file-excel text-success"></i> Importar Planilha
+              Excel
+            </div>
+            <div
+              class="drop-zone"
+              id="dropZone"
+              onclick="document.getElementById('fileInput').click()"
+            >
+              <i class="fas fa-cloud-upload-alt"></i>
+              <h3>Arraste o arquivo aqui</h3>
+              <p>ou clique para selecionar</p>
+              <p class="mt-2" style="font-size: 12px; opacity: 0.7">
+                Aceita .xlsx e .xls • Aba "ANALITICO"
+              </p>
+            </div>
+            <input
+              type="file"
+              id="fileInput"
+              accept=".xlsx,.xls"
+              style="display: none"
+              onchange="handleFileInput(event)"
+            />
+
+            <div id="importPreviewArea" style="display: none; margin-top: 24px">
+              <div class="section-title" id="importPreviewTitle"></div>
+              <div class="import-preview">
+                <table class="preview-table" id="previewTable">
+                  <thead>
+                    <tr id="previewHead"></tr>
+                  </thead>
+                  <tbody id="previewBody"></tbody>
+                </table>
+              </div>
+              <div
+                class="modal-footer"
+                style="padding: 16px 0; margin-top: 16px"
+              >
+                <button class="btn-secondary-custom" onclick="cancelImport()">
+                  <i class="fas fa-times"></i> Cancelar
+                </button>
+                <button
+                  class="btn-primary-custom"
+                  id="btnConfirmImport"
+                  onclick="confirmImport()"
+                >
+                  <i class="fas fa-check"></i> Confirmar Importação
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="table-card" style="padding: 20px">
+              <div class="section-title">
+                <i class="fas fa-info-circle text-primary"></i> Como importar
+              </div>
+              <ol
+                style="
+                  font-size: 13px;
+                  line-height: 1.8;
+                  padding-left: 20px;
+                  color: var(--text-muted);
+                "
+              >
+                <li>Abra sua planilha no Excel</li>
+                <li>
+                  Certifique-se de que a aba <strong>ANALITICO</strong> está
+                  correta
+                </li>
+                <li>
+                  Colunas esperadas:<br />
+                  <code
+                    style="
+                      font-size: 11px;
+                      background: #f1f5f9;
+                      padding: 2px 6px;
+                      border-radius: 4px;
+                      display: inline-block;
+                      margin-top: 4px;
+                    "
+                  >
+                    VIGENCIA FINAL • CLIENTE<br />
+                    SEGURADORA • RAMO<br />
+                    PREMIO TOTAL • COMISSAO<br />
+                    ITEM • TODOS VENDEDORES<br />
+                    OBSERVACOES
+                  </code>
+                </li>
+                <li>Arraste o arquivo ou clique na área de upload</li>
+                <li>Revise os dados e confirme</li>
+              </ol>
+              <hr />
+              <p style="font-size: 12px; color: var(--text-muted)">
+                <i class="fas fa-shield-alt text-success"></i>
+                Registros com o mesmo cliente + seguradora + vigência serão
+                marcados como duplicatas para revisão.
+              </p>
+            </div>
+            <div class="table-card mt-3" style="padding: 20px">
+              <div class="section-title">
+                <i class="fas fa-trash text-danger"></i> Dados do Sistema
+              </div>
+              <p style="font-size: 13px; color: var(--text-muted)">
+                <strong id="totalRegistros">0</strong> apólices cadastradas no
+                sistema.
+              </p>
+              <button
+                class="btn-danger-custom"
+                style="font-size: 13px; padding: 8px 16px"
+                onclick="clearAllData()"
+              >
+                <i class="fas fa-trash-alt"></i> Limpar todos os dados
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /tab-importar -->
+
+      <!-- ── CLIENTES ── -->
+      <div class="tab-pane" id="tab-clientes">
+        <div class="table-card">
+          <!-- Toolbar -->
+          <div class="table-toolbar">
+            <div class="section-title mb-0" style="margin: 0; font-size: 15px">
+              <i class="fas fa-users text-primary"></i> Cadastro de Clientes
+              <span
+                class="count-badge ms-2"
+                id="clientesCount"
+                style="display: none"
+                >0</span
+              >
+            </div>
+            <div class="ms-auto d-flex gap-2 align-items-center flex-wrap">
+              <div class="search-box" style="min-width: 240px">
+                <i class="fas fa-search"></i>
+                <input
+                  type="text"
+                  id="clienteSearch"
+                  placeholder="Buscar nome, CPF, e-mail, cidade…"
+                  oninput="renderClientsTable()"
+                />
+              </div>
+              <button
+                class="btn-secondary-custom"
+                onclick="openNovoClienteModal()"
+              >
+                <i class="fas fa-user-plus"></i> Novo Cliente
+              </button>
+              <button
+                class="btn-primary-custom"
+                onclick="document.getElementById('clientFileInput').click()"
+              >
+                <i class="fas fa-file-excel"></i> Importar Excel de Clientes
+              </button>
+              <input
+                type="file"
+                id="clientFileInput"
+                accept=".xlsx,.xls"
+                style="display: none"
+                onchange="processClientExcel(event)"
+              />
+            </div>
+          </div>
+
+          <!-- Painel de preview da importação de clientes -->
+          <div id="clientImportPreview" style="display: none">
+            <div class="client-import-bar">
+              <div
+                id="clientImportTitle"
+                style="font-weight: 700; font-size: 14px; flex: 1"
+              ></div>
+            </div>
+            <div class="client-preview-wrap">
+              <div
+                class="import-preview"
+                style="max-height: 260px; overflow-y: auto"
+              >
+                <table class="preview-table" id="clientPreviewTable">
+                  <thead>
+                    <tr id="clientPreviewHead"></tr>
+                  </thead>
+                  <tbody id="clientPreviewBody"></tbody>
+                </table>
+              </div>
+              <div class="client-preview-actions">
+                <button
+                  class="btn-secondary-custom"
+                  onclick="cancelClientImport()"
+                >
+                  <i class="fas fa-times"></i> Cancelar
+                </button>
+                <button
+                  class="btn-primary-custom"
+                  id="btnConfirmClientImport"
+                  onclick="confirmClientImport()"
+                >
+                  <i class="fas fa-check"></i> Confirmar Importação
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabela de clientes -->
+          <div class="scroll-x">
+            <table class="data-table" id="clientesTable">
+              <thead>
+                <tr>
+                  <th
+                    onclick="sortClientsTable('nome')"
+                    style="cursor: pointer"
+                  >
+                    Nome <i class="fas fa-sort fa-xs"></i>
+                  </th>
+                  <th>CPF / CNPJ</th>
+                  <th>Telefone</th>
+                  <th>E-mail</th>
+                  <th>Cidade / Estado</th>
+                  <th>Tipo</th>
+                  <th>Status</th>
+                  <th>Vendedor</th>
+                  <th style="width: 50px"></th>
+                </tr>
+              </thead>
+              <tbody id="clientesBody">
+                <tr>
+                  <td colspan="9" class="empty-state">
+                    <i class="fas fa-users"></i>
+                    <h3>Nenhum cliente cadastrado</h3>
+                    <p>
+                      Clique em <strong>Importar Excel de Clientes</strong> e
+                      selecione o arquivo <strong>excel clientes.xlsx</strong>.
+                    </p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Footer da tabela -->
+          <div
+            style="
+              padding: 10px 20px;
+              font-size: 13px;
+              color: var(--text-muted);
+              border-top: 1px solid var(--border);
+              display: flex;
+              align-items: center;
+              gap: 10px;
+            "
+          >
+            <span id="clientesTableCount">0 clientes</span>
+            <span
+              style="
+                margin-left: auto;
+                font-size: 11px;
+                color: var(--text-muted);
+              "
+            >
+              <i class="fas fa-info-circle"></i> Dados usados automaticamente no
+              enriquecimento ao importar renovações
+            </span>
+          </div>
+        </div>
+      </div>
+      <!-- /tab-clientes -->
+    </main>
+    <!-- /app-main -->
+    </div>
+    <!-- /app-body -->
+
+    <!-- ═══════════ TOAST ═══════════ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ═══════════ MODAL CLIENTE ═══════════ -->
+    <div
+      class="modal-overlay"
+      id="clientModal"
+      style="display: none"
+      onclick="handleModalBg(event)"
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="modalTitle">Nova Apólice</h2>
+          <button class="modal-close" onclick="closeClientModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="clientForm" onsubmit="saveClient(event)">
+            <input type="hidden" id="editId" />
+            <div class="form-grid">
+              <!-- Cliente -->
+              <div class="full">
+                <label class="form-label">Cliente *</label>
+                <input
+                  type="text"
+                  class="form-control-custom"
+                  id="fCliente"
+                  required
+                  placeholder="Nome completo do cliente"
+                />
+              </div>
+              <!-- Endereço -->
+              <div class="full">
+                <label class="form-label">Endereço</label>
+                <input
+                  type="text"
+                  class="form-control-custom"
+                  id="fEndereco"
+                  placeholder="Endereço, Número, Bairro, Cidade"
+                />
+              </div>
+              <!-- CEP, Telefone, Email -->
+              <div>
+                <label class="form-label">CEP</label>
+                <input
+                  type="text"
+                  class="form-control-custom"
+                  id="fCep"
+                  placeholder="XXXXX-XXX"
+                />
+              </div>
+              <div>
+                <label class="form-label">Telefone / Celular</label>
+                <input
+                  type="text"
+                  class="form-control-custom"
+                  id="fTelefone"
+                  placeholder="(XX) XXXXX-XXXX"
+                />
+              </div>
+              <div class="full">
+                <label class="form-label">E-mail</label>
+                <input
+                  type="email"
+                  class="form-control-custom"
+                  id="fEmail"
+                  placeholder="cliente@email.com"
+                />
+              </div>
+              <!-- Nº Apólice e Código CI -->
+              <div>
+                <label class="form-label">Nº Apólice Atual</label>
+                <input
+                  type="text"
+                  class="form-control-custom"
+                  id="fNumeroApolice"
+                  placeholder="Ex: 123456789"
+                  oninput="this.value = this.value.toUpperCase()"
+                />
+                <p class="form-hint">
+                  <i class="fas fa-info-circle"></i> Número da apólice vigente
+                  em renovação
+                </p>
+              </div>
+              <div>
+                <label class="form-label">Código CI</label>
+                <input
+                  type="text"
+                  class="form-control-custom"
+                  id="fCodigoCI"
+                  placeholder="Ex: CI-00001"
+                  oninput="this.value = this.value.toUpperCase()"
+                />
+                <p class="form-hint">
+                  <i class="fas fa-info-circle"></i> Código interno de
+                  identificação
+                </p>
+              </div>
+              <!-- Seguradora -->
+              <div>
+                <label class="form-label">Seguradora *</label>
+                <select class="form-control-custom" id="fSeguradora" required>
+                  <option value="">Selecione…</option>
+                  <option>ALLIANZ</option>
+                  <option>ALIRO</option>
+                  <option>AZUL</option>
+                  <option>BRADESCO</option>
+                  <option>CAIXA SEGURADORA</option>
+                  <option>HDI</option>
+                  <option>ITAU</option>
+                  <option>LIBERTY</option>
+                  <option>MAPFRE</option>
+                  <option>MITSUI</option>
+                  <option>PORTO SEGURO</option>
+                  <option>SOMPO</option>
+                  <option>SUHAI</option>
+                  <option>TOKIO MARINE</option>
+                  <option>ZURICH</option>
+                  <option>OUTRAS</option>
+                </select>
+              </div>
+              <!-- Ramo -->
+              <div>
+                <label class="form-label">Ramo *</label>
+                <select class="form-control-custom" id="fRamo" required>
+                  <option value="">Selecione…</option>
+                  <option>AUTOMOVEL</option>
+                  <option>RESIDENCIA</option>
+                  <option>CONDOMINIO</option>
+                  <option>VIDA</option>
+                  <option>EMPRESARIAL</option>
+                  <option>SEGURO VIAGEM</option>
+                  <option>VG/APC</option>
+                  <option>SEGURO DE EVENTOS</option>
+                  <option>RESPONSABILIDADE CIVIL</option>
+                  <option>TRANSPORTE</option>
+                  <option>OUTROS</option>
+                </select>
+              </div>
+              <!-- Vigência Final -->
+              <div>
+                <label class="form-label">Vigência Final *</label>
+                <input
+                  type="date"
+                  class="form-control-custom"
+                  id="fVigenciaFinal"
+                  required
+                  onchange="calcVigenciaInicial()"
+                />
+              </div>
+              <!-- Vigência Inicial (auto) -->
+              <div>
+                <label class="form-label">Vigência Inicial (automático)</label>
+                <input
+                  type="date"
+                  class="form-control-custom"
+                  id="fVigenciaInicial"
+                  readonly
+                  style="background: #f8fafc; cursor: not-allowed"
+                />
+                <p class="form-hint">
+                  <i class="fas fa-info-circle"></i> Calculado automaticamente
+                  (365 dias)
+                </p>
+              </div>
+              <!-- Prêmio -->
+              <div>
+                <label class="form-label">Prêmio Total (R$)</label>
+                <input
+                  type="number"
+                  class="form-control-custom"
+                  id="fPremio"
+                  step="0.01"
+                  min="0"
+                  placeholder="0,00"
+                />
+              </div>
+              <!-- Comissão -->
+              <div>
+                <label class="form-label">Comissão (%)</label>
+                <input
+                  type="number"
+                  class="form-control-custom"
+                  id="fComissao"
+                  step="0.01"
+                  min="0"
+                  max="100"
+                  placeholder="0,00"
+                />
+              </div>
+              <!-- Item (uso geral / não-veículo) -->
+              <div class="full">
+                <label class="form-label"
+                  >Descrição do Item (imóvel, viagem, etc.)</label
+                >
+                <input
+                  type="text"
+                  class="form-control-custom"
+                  id="fItem"
+                  placeholder="Endereço do imóvel, destino da viagem… (deixe vazio para auto)"
+                />
+              </div>
+              <!-- Dados do Veículo -->
+              <div class="full">
+                <div
+                  style="
+                    background: #eff6ff;
+                    border: 1px solid #bfdbfe;
+                    border-radius: 10px;
+                    padding: 16px 18px;
+                    margin: 2px 0;
+                  "
+                >
+                  <div
+                    style="
+                      font-size: 13px;
+                      font-weight: 700;
+                      color: #1d4ed8;
+                      margin-bottom: 14px;
+                      display: flex;
+                      align-items: center;
+                      gap: 8px;
+                    "
+                  >
+                    <i class="fas fa-car"></i> Dados do Veículo
+                    <span
+                      style="
+                        font-weight: 400;
+                        font-size: 12px;
+                        color: var(--text-muted);
+                      "
+                      >&nbsp;— preencha para seguro de automóvel</span
+                    >
+                  </div>
+                  <div class="form-grid" style="margin: 0">
+                    <div>
+                      <label class="form-label">Placa</label>
+                      <input
+                        type="text"
+                        class="form-control-custom"
+                        id="fPlaca"
+                        placeholder="ABC-1234 ou ABC1D23"
+                        maxlength="8"
+                        oninput="this.value = this.value.toUpperCase()"
+                      />
+                    </div>
+                    <div>
+                      <label class="form-label">Cor</label>
+                      <input
+                        type="text"
+                        class="form-control-custom"
+                        id="fCor"
+                        placeholder="BRANCO, PRATA, PRETO…"
+                        oninput="this.value = this.value.toUpperCase()"
+                      />
+                    </div>
+                    <div>
+                      <label class="form-label">Marca</label>
+                      <input
+                        type="text"
+                        class="form-control-custom"
+                        id="fMarca"
+                        placeholder="FIAT, VW, TOYOTA…"
+                        oninput="this.value = this.value.toUpperCase()"
+                      />
+                    </div>
+                    <div>
+                      <label class="form-label">Modelo</label>
+                      <input
+                        type="text"
+                        class="form-control-custom"
+                        id="fModelo"
+                        placeholder="ARGO, GOL, COROLLA…"
+                        oninput="this.value = this.value.toUpperCase()"
+                      />
+                    </div>
+                    <div>
+                      <label class="form-label">Ano Fab. / Modelo</label>
+                      <input
+                        type="text"
+                        class="form-control-custom"
+                        id="fAnoVeiculo"
+                        placeholder="2021/2022"
+                        maxlength="9"
+                      />
+                    </div>
+                    <div>
+                      <label class="form-label">RENAVAM</label>
+                      <input
+                        type="text"
+                        class="form-control-custom"
+                        id="fRenavam"
+                        placeholder="00000000000"
+                        maxlength="11"
+                      />
+                    </div>
+                    <div class="full">
+                      <label class="form-label">Chassi / VIN</label>
+                      <input
+                        type="text"
+                        class="form-control-custom"
+                        id="fChassi"
+                        placeholder="9BWZZZ377VT004251 (17 caracteres)"
+                        maxlength="17"
+                        oninput="this.value = this.value.toUpperCase()"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Vendedor -->
+              <div>
+                <label class="form-label">Vendedor</label>
+                <input
+                  type="text"
+                  class="form-control-custom"
+                  id="fVendedor"
+                  list="vendedoresList"
+                  placeholder="Nome do vendedor"
+                />
+                <datalist id="vendedoresList"></datalist>
+              </div>
+              <!-- Observações -->
+              <div>
+                <label class="form-label">Observações</label>
+                <input
+                  type="text"
+                  class="form-control-custom"
+                  id="fObs"
+                  placeholder="Anotações adicionais"
+                />
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary-custom" onclick="closeClientModal()">
+            Cancelar
+          </button>
+          <button
+            class="btn-primary-custom"
+            onclick="
+              document
+                .getElementById('clientForm')
+                .dispatchEvent(
+                  new Event('submit', { cancelable: true, bubbles: true }),
+                )
+            "
+          >
+            <i class="fas fa-save"></i> Salvar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ MODAL CONFIRM DELETE ═══════════ -->
+    <div
+      class="modal-overlay"
+      id="deleteModal"
+      style="display: none"
+      onclick="handleDeleteModalBg(event)"
+    >
+      <div class="modal-box" style="max-width: 420px">
+        <div class="modal-header">
+          <h2>Confirmar Exclusão</h2>
+          <button class="modal-close" onclick="closeDeleteModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body" style="text-align: center; padding: 32px">
+          <i
+            class="fas fa-exclamation-triangle"
+            style="
+              font-size: 48px;
+              color: var(--danger);
+              margin-bottom: 16px;
+              display: block;
+            "
+          ></i>
+          <p style="font-size: 15px; margin-bottom: 8px">
+            Tem certeza que deseja excluir a apólice de
+          </p>
+          <strong
+            id="deleteClientName"
+            style="font-size: 16px; color: var(--danger)"
+          ></strong>
+          <p class="mt-2" style="color: var(--text-muted); font-size: 13px">
+            Esta ação não pode ser desfeita.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary-custom" onclick="closeDeleteModal()">
+            Cancelar
+          </button>
+          <button class="btn-danger-custom" onclick="confirmDelete()">
+            <i class="fas fa-trash"></i> Excluir
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ NOTIFICATION PANEL ═══════════ -->
+    <div
+      class="modal-overlay"
+      id="notifPanel"
+      style="display: none"
+      onclick="if (event.target === this) closeNotifPanel();"
+    >
+      <div class="modal-box" style="max-width: 500px">
+        <div class="modal-header">
+          <h2><i class="fas fa-bell text-warning"></i> Alertas de Renovação</h2>
+          <button class="modal-close" onclick="closeNotifPanel()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div
+          class="modal-body"
+          id="notifPanelBody"
+          style="padding: 16px 24px"
+        ></div>
+      </div>
+    </div>
+
+    <!-- ═══════════ MODAL NOVO CLIENTE ═══════════ -->
+    <div class="modal-overlay" id="novoClienteModal" style="display:none" onclick="if(event.target===this)closeNovoClienteModal()">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2><i class="fas fa-user-plus text-primary me-2"></i> Novo Cliente</h2>
+          <button class="modal-close" onclick="closeNovoClienteModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="full">
+              <label class="form-label">Nome *</label>
+              <input type="text" class="form-control-custom" id="ncNome" required
+                placeholder="Nome completo do cliente"
+                oninput="this.value=this.value.toUpperCase()">
+            </div>
+            <div>
+              <label class="form-label">Tipo de Pessoa</label>
+              <select class="form-control-custom" id="ncTipoPessoa">
+                <option value="">Selecione…</option>
+                <option>FÍSICA</option>
+                <option>JURÍDICA</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">CPF / CNPJ</label>
+              <input type="text" class="form-control-custom" id="ncCpfCnpj" placeholder="000.000.000-00">
+            </div>
+            <div>
+              <label class="form-label">Telefone / Celular</label>
+              <input type="text" class="form-control-custom" id="ncTelefone" placeholder="(XX) XXXXX-XXXX">
+            </div>
+            <div>
+              <label class="form-label">E-mail</label>
+              <input type="email" class="form-control-custom" id="ncEmail" placeholder="cliente@email.com">
+            </div>
+            <div>
+              <label class="form-label">Cidade</label>
+              <input type="text" class="form-control-custom" id="ncCidade" placeholder="Cidade"
+                oninput="this.value=this.value.toUpperCase()">
+            </div>
+            <div>
+              <label class="form-label">Estado (UF)</label>
+              <input type="text" class="form-control-custom" id="ncEstado" placeholder="SP" maxlength="2"
+                oninput="this.value=this.value.toUpperCase()">
+            </div>
+            <div>
+              <label class="form-label">Sexo</label>
+              <select class="form-control-custom" id="ncSexo">
+                <option value="">Selecione…</option>
+                <option>MASCULINO</option>
+                <option>FEMININO</option>
+                <option>OUTRO</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Status</label>
+              <select class="form-control-custom" id="ncAtivo">
+                <option value="SIM">Ativo</option>
+                <option value="NÃO">Inativo</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Data de Nascimento</label>
+              <input type="text" class="form-control-custom" id="ncNascimento" placeholder="DD/MM/AAAA">
+            </div>
+            <div>
+              <label class="form-label">Profissão</label>
+              <input type="text" class="form-control-custom" id="ncProfissao" placeholder="Profissão"
+                oninput="this.value=this.value.toUpperCase()">
+            </div>
+            <div>
+              <label class="form-label">Vendedor</label>
+              <input type="text" class="form-control-custom" id="ncVendedor" placeholder="Vendedor responsável"
+                oninput="this.value=this.value.toUpperCase()">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary-custom" type="button" onclick="closeNovoClienteModal()">Cancelar</button>
+          <button class="btn-primary-custom" type="button" id="btnSalvarNovoCliente" onclick="saveNovoCliente()">
+            <i class="fas fa-user-plus"></i> Cadastrar Cliente
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ SCRIPTS ════ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+      "use strict";
+
+      // ═══════════════════════════════════════════════════════
+      //  STATE & CONSTANTS
+      // ═══════════════════════════════════════════════════════
+      const STORAGE_KEY = "prodelphos_v1";
+      const NOTIF_KEY = "prodelphos_notif_v1";
+      let importBuffer = [];
+      let deleteTargetId = null;
+      let sortField = "vigenciaFinal";
+      let sortDir = "asc";
+      let dashFilter = "total"; // filtro ativo no dashboard
+      let currentPeriod = ""; // Formato YYYY-MM
+      let clientsCache = []; // cache da tabela Cliente
+      let clientImportBuffer = []; // buffer de importação de clientes
+      let clientSortField = "nome";
+      let clientSortDir = "asc";
+
+      // ═══════════════════════════════════════════════════════
+      //  PERIOD LOGIC
+      // ═══════════════════════════════════════════════════════
+      function updatePeriod() {
+        const m = document.getElementById("selectMonth").value;
+        const y = document.getElementById("selectYear").value;
+        currentPeriod = `${y}-${m}`;
+      }
+
+      function changePeriod() {
+        updatePeriod();
+        refreshDashboard();
+        renderTable();
+        const monthName =
+          document.getElementById("selectMonth").selectedOptions[0].text;
+        showToast(
+          `Exibindo ${monthName}/${document.getElementById("selectYear").value}`,
+          "info",
+        );
+      }
+
+      function filterByPeriod(list) {
+        if (!currentPeriod) return list;
+        return list.filter(
+          (p) => p.vigenciaFinal && p.vigenciaFinal.startsWith(currentPeriod),
+        );
+      }
+
+      const STATUS_CFG = {
+        pendente: {
+          label: "Pendente",
+          cls: "badge-pendente",
+          icon: "fa-clock",
+        },
+        calculado: {
+          label: "Calculado",
+          cls: "badge-calculado",
+          icon: "fa-calculator",
+        },
+        transmitido: {
+          label: "Transmitido",
+          cls: "badge-transmitido",
+          icon: "fa-paper-plane",
+        },
+        emitido: {
+          label: "Emitido",
+          cls: "badge-emitido",
+          icon: "fa-check-circle",
+        },
+        cancelado: {
+          label: "Cancelado",
+          cls: "badge-cancelado",
+          icon: "fa-ban",
+        },
+      };
+
+      // ═══════════════════════════════════════════════════════
+      //  STORAGE (API SERVER)
+      // ═══════════════════════════════════════════════════════
+      let globalPolicies = [];
+
+      function getPolicies() {
+        return globalPolicies;
+      }
+
+      async function loadPoliciesFromServer() {
+        try {
+          const res = await fetch("/api/policies");
+          globalPolicies = await res.json();
+          refreshDashboard();
+          renderTable();
+          const el = document.getElementById("totalRegistros");
+          if (el) el.textContent = globalPolicies.length;
+          checkNotifications();
+        } catch (err) {
+          console.error("Erro ao carregar do servidor:", err);
+        }
+      }
+
+      function savePolicy(policy) {
+        const idx = globalPolicies.findIndex((p) => p.id === policy.id);
+        const isUpdate = idx >= 0;
+
+        if (isUpdate) {
+          globalPolicies[idx] = {
+            ...globalPolicies[idx],
+            ...policy,
+            updatedAt: now(),
+          };
+          fetch(`/api/policies/${policy.id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(policy),
+          }).catch((e) => console.error(e));
+        } else {
+          globalPolicies.push({
+            ...policy,
+            createdAt: now(),
+            updatedAt: now(),
+          });
+          fetch("/api/policies", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(policy),
+          }).catch((e) => console.error(e));
+        }
+      }
+
+      function deletePolicy(id) {
+        globalPolicies = globalPolicies.filter((p) => p.id !== id);
+        fetch(`/api/policies/${id}`, { method: "DELETE" }).catch((e) =>
+          console.error(e),
+        );
+      }
+
+      function now() {
+        return new Date().toISOString();
+      }
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2);
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  DATE HELPERS
+      // ═══════════════════════════════════════════════════════
+      // Converte qualquer valor de data em string ISO YYYY-MM-DD sem problemas de fuso horário.
+      // SheetJS com cellDates:true retorna Date objects em UTC midnight — usamos getUTC* para isso.
+      function toISODate(val) {
+        if (!val) return "";
+        // Date object (SheetJS cellDates:true → UTC midnight)
+        if (val instanceof Date && !isNaN(val)) {
+          const y = val.getUTCFullYear();
+          const m = String(val.getUTCMonth() + 1).padStart(2, "0");
+          const d = String(val.getUTCDate()).padStart(2, "0");
+          return `${y}-${m}-${d}`;
+        }
+        // Serial numérico do Excel (fallback quando cellDates não converte)
+        if (typeof val === "number" && val > 0) {
+          const ms = Math.round(val - 25569) * 86400 * 1000;
+          const dt = new Date(ms);
+          const y = dt.getUTCFullYear();
+          const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+          const d = String(dt.getUTCDate()).padStart(2, "0");
+          return `${y}-${m}-${d}`;
+        }
+        if (typeof val === "string") {
+          // Formato ISO YYYY-MM-DD
+          const iso = val.match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+          // Formato brasileiro DD/MM/YYYY
+          const br = val.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+          if (br) {
+            const year =
+              parseInt(br[3]) < 100 ? 2000 + parseInt(br[3]) : parseInt(br[3]);
+            return `${year}-${String(parseInt(br[2])).padStart(2, "0")}-${String(parseInt(br[1])).padStart(2, "0")}`;
+          }
+        }
+        return "";
+      }
+      function formatDate(str) {
+        if (!str) return "—";
+        const [y, m, d] = str.split("-");
+        if (!y || !m || !d) return str;
+        return `${d}/${m}/${y}`;
+      }
+      function calcVigenciaInicial() {
+        const vf = document.getElementById("fVigenciaFinal").value;
+        if (!vf) {
+          document.getElementById("fVigenciaInicial").value = "";
+          return;
+        }
+        // Usa componentes locais para evitar deslocamento de fuso horário
+        const [y, m, d] = vf.split("-").map(Number);
+        const vi = new Date(y, m - 1, d - 365); // Date local
+        document.getElementById("fVigenciaInicial").value =
+          `${vi.getFullYear()}-${String(vi.getMonth() + 1).padStart(2, "0")}-${String(vi.getDate()).padStart(2, "0")}`;
+      }
+      function daysUntil(vigenciaFinalStr) {
+        if (!vigenciaFinalStr) return null;
+        const t = new Date();
+        const today = new Date(t.getFullYear(), t.getMonth(), t.getDate()); // meia-noite local
+        const [y, m, d] = vigenciaFinalStr.split("-").map(Number);
+        const vf = new Date(y, m - 1, d); // meia-noite local
+        return Math.round((vf - today) / 86400000);
+      }
+      function urgencyOf(days) {
+        if (days === null) return "normal";
+        if (days < 0) return "vencida";
+        if (days <= 1) return "critica";
+        if (days <= 5) return "urgente";
+        if (days <= 15) return "atencao";
+        return "normal";
+      }
+      function urgencyCfg(level) {
+        const map = {
+          vencida: {
+            label: "Vencida",
+            bg: "dias-vencida",
+            cls: "vencida",
+            rowCls: "row-vencida",
+          },
+          critica: {
+            label: "1 dia",
+            bg: "dias-critica",
+            cls: "critica",
+            rowCls: "row-critica",
+          },
+          urgente: {
+            label: "≤5 dias",
+            bg: "dias-urgente",
+            cls: "urgente",
+            rowCls: "row-urgente",
+          },
+          atencao: {
+            label: "≤15 dias",
+            bg: "dias-atencao",
+            cls: "atencao",
+            rowCls: "row-atencao",
+          },
+          normal: {
+            label: "Normal",
+            bg: "dias-normal",
+            cls: "normal",
+            rowCls: "",
+          },
+        };
+        return map[level] || map.normal;
+      }
+      function daysLabel(days) {
+        if (days === null) return "—";
+        if (days < 0) return `${Math.abs(days)}d atrás`;
+        if (days === 0) return "Hoje!";
+        if (days === 1) return "1 dia";
+        return `${days} dias`;
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  FORMAT HELPERS
+      // ═══════════════════════════════════════════════════════
+      function fmtCurrency(val) {
+        if (!val && val !== 0) return "—";
+        return (
+          "R$ " +
+          Number(val).toLocaleString("pt-BR", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })
+        );
+      }
+      function fmtPct(val) {
+        if (!val && val !== 0) return "—";
+        const v = val > 1 ? val : val * 100;
+        return v.toFixed(1) + "%";
+      }
+      function esc(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  TABS
+      // ═══════════════════════════════════════════════════════
+      // ═══════════════════════════════════════════════════════
+      //  SIDEBAR HAMBURGER
+      // ═══════════════════════════════════════════════════════
+      function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+        document.getElementById('sidebarBackdrop').classList.toggle('open');
+      }
+      function closeSidebar() {
+        document.getElementById('sidebar')?.classList.remove('open');
+        document.getElementById('sidebarBackdrop')?.classList.remove('open');
+      }
+      const TAB_TITLES = {
+        'tab-home':       { icon: 'fa-home',            label: 'Início' },
+        'tab-dashboard':  { icon: 'fa-chart-pie',       label: 'Dashboard' },
+        'tab-renovacoes': { icon: 'fa-file-signature',  label: 'Renovações' },
+        'tab-importar':   { icon: 'fa-file-excel',      label: 'Importar Excel' },
+        'tab-clientes':   { icon: 'fa-users',           label: 'Clientes' },
+      };
+
+      function showTab(id) {
+        closeSidebar(); // fecha o menu ao navegar
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+        document.getElementById(id)?.classList.add("active");
+        const btnId = "tab-btn-" + id.replace("tab-", "");
+        document.getElementById(btnId)?.classList.add("active");
+
+        // Atualiza título do header
+        const cfg = TAB_TITLES[id];
+        if (cfg) {
+          const el = document.getElementById("headerTitle");
+          if (el) el.innerHTML = `<i class="fas ${cfg.icon}"></i><span>${cfg.label}</span>`;
+        }
+
+        if (id === "tab-home")       renderHomeTable();
+        if (id === "tab-dashboard")  { refreshDashboard(); filterDashboard("total"); }
+        if (id === "tab-renovacoes") renderTable();
+        if (id === "tab-importar")
+          document.getElementById("totalRegistros").textContent = getPolicies().length;
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  HOME — 10 mais urgentes
+      // ═══════════════════════════════════════════════════════
+      function renderHomeTable() {
+        const tbody = document.getElementById("homeTableBody");
+        if (!tbody) return;
+
+        // Pega apólices ativas, ordena por urgência (menor dias = mais urgente)
+        const urgent = getPolicies()
+          .filter(p => p.status !== 'emitido' && p.status !== 'cancelado')
+          .map(p => ({ ...p, _days: daysUntil(p.vigenciaFinal) }))
+          .filter(p => p._days !== null)
+          .sort((a, b) => a._days - b._days)
+          .slice(0, 10);
+
+        if (!urgent.length) {
+          tbody.innerHTML = `<tr><td colspan="7" class="empty-state">
+            <i class="fas fa-check-circle" style="color:var(--success)"></i>
+            <h3>Nenhuma renovação urgente</h3>
+            <p>Todas as apólices ativas estão em dia!</p>
+          </td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = urgent.map(p => {
+          const days = p._days;
+          const urg  = urgencyOf(days);
+          const cfg  = urgencyCfg(urg);
+          const stCfg = STATUS_CFG[p.status || 'pendente'];
+          const rowCls = urg !== 'normal' ? `row-${urg}` : '';
+          return `<tr class="${rowCls}">
+            <td class="no-wrap">${formatDate(p.vigenciaFinal)}</td>
+            <td><span class="badge-dias dias-${urg}">${daysLabel(days)}</span></td>
+            <td class="td-cliente">${esc(p.cliente)}<div class="td-item">${esc(p.item||p.placa||'')}</div></td>
+            <td style="font-size:12px">${esc(p.seguradora)}<br><span style="color:var(--text-muted)">${esc(p.ramo)}</span></td>
+            <td class="no-wrap" style="font-weight:700">${fmtCurrency(p.premioTotal)}</td>
+            <td><span class="badge-status ${stCfg.cls}">${stCfg.label}</span></td>
+            <td>
+              <div class="action-btns">
+                ${p.status==='pendente'||p.status===undefined  ? `<button class="btn-status btn-calc"  onclick="updateStatus('${p.id}','calculado')"><i class="fas fa-calculator"></i></button>` : ''}
+                ${p.status==='calculado'  ? `<button class="btn-status btn-trans" onclick="updateStatus('${p.id}','transmitido')"><i class="fas fa-paper-plane"></i></button>` : ''}
+                ${p.status==='transmitido'? `<button class="btn-status btn-emit"  onclick="updateStatus('${p.id}','emitido')"><i class="fas fa-check"></i></button>` : ''}
+                <button class="btn-edit-row" onclick="openClientModal('${p.id}')" title="Editar"><i class="fas fa-pencil-alt"></i></button>
+              </div>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  DASHBOARD
+      // ═══════════════════════════════════════════════════════
+      function refreshDashboard() {
+        const allPolicies = getPolicies();
+        const policies = filterByPeriod(allPolicies);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        let total = 0,
+          vencidas = 0,
+          urgentes = 0,
+          calculado = 0,
+          emitido = 0,
+          cancelado = 0;
+        const alertPolicies = [];
+        const segCount = {},
+          ramoCount = {};
+
+        policies.forEach((p) => {
+          total++;
+          const s = p.status || "pendente";
+          if (s === "emitido") emitido++;
+          if (s === "cancelado") cancelado++;
+          if (s === "calculado") calculado++;
+
+          const days = daysUntil(p.vigenciaFinal);
+          const urg = urgencyOf(days);
+
+          if (urg === "vencida" && s !== "emitido" && s !== "cancelado")
+            vencidas++;
+          if (
+            urg !== "normal" &&
+            urg !== "vencida" &&
+            s !== "emitido" &&
+            s !== "cancelado"
+          )
+            urgentes++;
+
+          if (urg !== "normal" && s !== "emitido" && s !== "cancelado") {
+            alertPolicies.push({ ...p, days, urg });
+          }
+
+          // segment counts
+          const seg = p.seguradora || "Outros";
+          segCount[seg] = (segCount[seg] || 0) + 1;
+          const ramo = p.ramo || "Outros";
+          ramoCount[ramo] = (ramoCount[ramo] || 0) + 1;
+        });
+
+        // Stats
+        document.getElementById("statTotal").textContent = total;
+        document.getElementById("statVencidas").textContent = vencidas;
+        document.getElementById("statUrgentes").textContent = urgentes;
+        document.getElementById("statCalculado").textContent = calculado;
+        document.getElementById("statEmitido").textContent = emitido;
+        document.getElementById("statCancelado").textContent = cancelado;
+
+        // Notification badge (vencidas + ≤15 dias pendentes) - GLOBAL
+        const notifCount = allPolicies.filter((p) => {
+          if (p.status === "emitido" || p.status === "cancelado") return false;
+          const d = daysUntil(p.vigenciaFinal);
+          return d !== null && [1, 5, 15].includes(d);
+        }).length;
+        const badge = document.getElementById("notifBadge");
+        if (notifCount > 0) {
+          badge.style.display = "flex";
+          badge.textContent = notifCount;
+        } else {
+          badge.style.display = "none";
+        }
+        document.getElementById("tabBadgeRenovacoes").textContent =
+          policies.length;
+
+        // Charts
+        renderBarChart("seguradoraChart", segCount, 6);
+        renderBarChart("ramoChart", ramoCount, 6);
+
+        // Renderiza a mini-tabela com o filtro ativo
+        renderDashTable();
+      }
+
+      // ── Configuração dos filtros do dashboard ──
+      const DASH_FILTERS = {
+        total: {
+          label: "Todas as Apólices",
+          icon: "fa-file-contract",
+          color: "active",
+          cardId: "sc-total",
+        },
+        vencidas: {
+          label: "Apólices Vencidas",
+          icon: "fa-exclamation-triangle",
+          color: "active-red",
+          cardId: "sc-vencidas",
+        },
+        urgentes: {
+          label: "Renovações em ≤ 15 dias",
+          icon: "fa-fire",
+          color: "active-orange",
+          cardId: "sc-urgentes",
+        },
+        calculado: {
+          label: "Apólices Calculadas",
+          icon: "fa-calculator",
+          color: "active-yellow",
+          cardId: "sc-calculado",
+        },
+        emitido: {
+          label: "Apólices Emitidas",
+          icon: "fa-check-circle",
+          color: "active-green",
+          cardId: "sc-emitido",
+        },
+        cancelado: {
+          label: "Apólices Canceladas",
+          icon: "fa-ban",
+          color: "active-gray",
+          cardId: "sc-cancelado",
+        },
+      };
+
+      function filterDashboard(tipo) {
+        dashFilter = tipo;
+        // Remove classes ativas de todos os cards
+        Object.values(DASH_FILTERS).forEach((cfg) => {
+          const el = document.getElementById(cfg.cardId);
+          if (el) el.className = "stat-card";
+        });
+        // Ativa o card clicado
+        const active = DASH_FILTERS[tipo];
+        if (active) {
+          const el = document.getElementById(active.cardId);
+          if (el) el.classList.add(active.color);
+        }
+        renderDashTable();
+      }
+
+      function renderDashTable() {
+        const policies = filterByPeriod(getPolicies());
+        const cfg = DASH_FILTERS[dashFilter] || DASH_FILTERS.total;
+
+        // Aplica filtro
+        let list = policies.filter((p) => {
+          const days = daysUntil(p.vigenciaFinal);
+          const urg = urgencyOf(days);
+          const s = p.status || "pendente";
+          if (dashFilter === "total") return true;
+          if (dashFilter === "vencidas")
+            return urg === "vencida" && s !== "emitido" && s !== "cancelado";
+          if (dashFilter === "urgentes")
+            return (
+              days !== null &&
+              days >= 0 &&
+              days <= 15 &&
+              s !== "emitido" &&
+              s !== "cancelado"
+            );
+          if (dashFilter === "calculado") return s === "calculado";
+          if (dashFilter === "emitido") return s === "emitido";
+          if (dashFilter === "cancelado") return s === "cancelado";
+          return true;
+        });
+
+        // Ordena: por dias (crescente); emitido/cancelado por vigencia decrescente
+        if (dashFilter === "emitido" || dashFilter === "cancelado") {
+          list.sort((a, b) =>
+            (b.vigenciaFinal || "").localeCompare(a.vigenciaFinal || ""),
+          );
+        } else {
+          list.sort((a, b) => {
+            const da = daysUntil(a.vigenciaFinal) ?? 9999;
+            const db = daysUntil(b.vigenciaFinal) ?? 9999;
+            return da - db;
+          });
+        }
+
+        // Atualiza título
+        document.getElementById("dashPanelIcon").className = `fas ${cfg.icon}`;
+        document.getElementById("dashPanelLabel").textContent = cfg.label;
+        document.getElementById("dashPanelCount").textContent = list.length;
+
+        const tbody = document.getElementById("dashTableBody");
+        const footer = document.getElementById("dashTableFooter");
+        footer.textContent = `${list.length} registro${list.length !== 1 ? "s" : ""}`;
+
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="7">
+      <div class="empty-state" style="padding:30px">
+        <i class="fas fa-check-circle" style="font-size:36px;opacity:.2;display:block;margin-bottom:10px"></i>
+        <h3>Nenhum registro</h3><p>Nenhuma apólice nesta categoria.</p>
+      </div></td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = list
+          .map((p) => {
+            const days = daysUntil(p.vigenciaFinal);
+            const urg = urgencyOf(days);
+            const ucfg = urgencyCfg(urg);
+            const scfg = STATUS_CFG[p.status || "pendente"];
+            const done = p.status === "emitido" || p.status === "cancelado";
+            return `<tr class="${ucfg.rowCls}">
+      <td class="no-wrap" style="font-size:12px">${formatDate(p.vigenciaFinal)}</td>
+      <td><span class="badge-dias ${ucfg.bg}">${daysLabel(days)}</span></td>
+      <td>
+        <div style="font-weight:600;font-size:13px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(p.cliente)}">${esc(p.cliente)}</div>
+        <div style="font-size:11px;color:var(--text-muted)">${p.placa ? `<strong style="color:var(--primary)">${esc(p.placa)}</strong>${p.modelo ? ` · ${esc([p.marca, p.modelo].filter(Boolean).join(" "))}` : ""}` : esc(p.item) || ""}</div>
+      </td>
+      <td style="font-size:12px">
+        <div class="no-wrap">${esc(p.seguradora)}</div>
+        <div style="color:var(--text-muted)">${esc(p.ramo)}</div>
+      </td>
+      <td class="no-wrap" style="font-size:12px;font-weight:600">${fmtCurrency(p.premioTotal)}</td>
+      <td><span class="badge-status ${scfg.cls}"><i class="fas ${scfg.icon}"></i> ${scfg.label}</span></td>
+      <td>
+        <div class="dash-action-btns">
+          ${
+            !done
+              ? `
+          <button class="btn-edit-row" onclick="dashSetStatus('${p.id}','calculado')" title="→ Calculado" style="background:var(--warning-light);color:#92400e;${p.status==='calculado'?'outline:2px solid var(--warning);':''}"><i class="fas fa-calculator"></i></button>
+          <button class="btn-edit-row" onclick="dashSetStatus('${p.id}','transmitido')" title="→ Transmitido" style="background:#dbeafe;color:#1e40af;${p.status==='transmitido'?'outline:2px solid var(--primary);':''}"><i class="fas fa-paper-plane"></i></button>
+          <button class="btn-edit-row" onclick="dashSetStatus('${p.id}','emitido')" title="→ Emitido" style="background:var(--success-light);color:#065f46;${p.status==='emitido'?'outline:2px solid var(--success);':''}"><i class="fas fa-check"></i></button>
+          <button class="btn-edit-row" onclick="dashSetStatus('${p.id}','cancelado')" title="→ Cancelado" style="background:var(--danger-light);color:#991b1b;${p.status==='cancelado'?'outline:2px solid var(--danger);':''}"><i class="fas fa-ban"></i></button>
+          `
+              : `
+          <button class="btn-edit-row" onclick="dashSetStatus('${p.id}','pendente')" title="Reabrir apólice" style="${p.status==='pendente'?'outline:2px solid var(--primary);':''}"><i class="fas fa-redo"></i></button>
+          `
+          }
+        </div>
+      </td>
+    </tr>`;
+          })
+          .join("");
+      }
+
+      function dashSetStatus(id, status) {
+        const list = getPolicies();
+        const p = list.find((p) => p.id === id);
+        if (!p) return;
+        p.status = status;
+        p.updatedAt = now();
+        savePolicy(p);
+        refreshDashboard();
+        showToast(`${p.cliente} → ${STATUS_CFG[status].label}`, "success");
+      }
+
+      function renderBarChart(containerId, data, maxItems) {
+        const el = document.getElementById(containerId);
+        const entries = Object.entries(data)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, maxItems);
+        if (!entries.length) {
+          el.innerHTML =
+            '<div class="empty-state" style="padding:20px"><p>Sem dados</p></div>';
+          return;
+        }
+        const max = entries[0][1];
+        const colors = [
+          "#1a56db",
+          "#059669",
+          "#d97706",
+          "#ea580c",
+          "#dc2626",
+          "#8b5cf6",
+          "#06b6d4",
+          "#ec4899",
+        ];
+        el.innerHTML = entries
+          .map(
+            ([k, v], i) => `
+    <div style="margin-bottom:10px;font-size:13px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px">
+        <div style="font-weight:600;word-break:break-word;flex:1;padding-right:8px">${esc(k)}</div>
+        <div style="font-weight:700;color:${colors[i % colors.length]};white-space:nowrap">${v}</div>
+      </div>
+      <div style="background:#f1f5f9;border-radius:4px;height:10px">
+        <div style="background:${colors[i % colors.length]};width:${Math.round((v / max) * 100)}%;height:100%;border-radius:4px;transition:width .5s"></div>
+      </div>
+    </div>`,
+          )
+          .join("");
+      }
+
+      function goToPolicy(id) {
+        showTab("tab-renovacoes");
+        setTimeout(() => {
+          const row = document.querySelector(`tr[data-id="${id}"]`);
+          if (row) {
+            row.scrollIntoView({ behavior: "smooth", block: "center" });
+            row.style.boxShadow = "0 0 0 2px var(--primary)";
+            setTimeout(() => (row.style.boxShadow = ""), 2000);
+          }
+        }, 100);
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  TABLE
+      // ═══════════════════════════════════════════════════════
+      function sortTable(field) {
+        if (sortField === field) sortDir = sortDir === "asc" ? "desc" : "asc";
+        else {
+          sortField = field;
+          sortDir = "asc";
+        }
+        renderTable();
+      }
+
+      function renderTable() {
+        const search = (document.getElementById("searchInput").value || "")
+          .toLowerCase()
+          .trim();
+        const fStatus = document.getElementById("filterStatus").value;
+        const fUrgency = document.getElementById("filterUrgency").value;
+        const fSeg = document.getElementById("filterSeguradora").value;
+        const fRamo = document.getElementById("filterRamo").value;
+
+        let list = filterByPeriod(getPolicies());
+
+        // Filters
+        if (search)
+          list = list.filter(
+            (p) =>
+              (p.cliente || "").toLowerCase().includes(search) ||
+              (p.seguradora || "").toLowerCase().includes(search) ||
+              (p.ramo || "").toLowerCase().includes(search) ||
+              (p.item || "").toLowerCase().includes(search) ||
+              (p.vendedor || "").toLowerCase().includes(search),
+          );
+        if (fStatus)
+          list = list.filter((p) => (p.status || "pendente") === fStatus);
+        if (fSeg) list = list.filter((p) => p.seguradora === fSeg);
+        if (fRamo) list = list.filter((p) => p.ramo === fRamo);
+        if (fUrgency)
+          list = list.filter(
+            (p) => urgencyOf(daysUntil(p.vigenciaFinal)) === fUrgency,
+          );
+
+        // Sort
+        list.sort((a, b) => {
+          let av = a[sortField] || "",
+            bv = b[sortField] || "";
+          if (av < bv) return sortDir === "asc" ? -1 : 1;
+          if (av > bv) return sortDir === "asc" ? 1 : -1;
+          return 0;
+        });
+
+        const tbody = document.getElementById("tableBody");
+        document.getElementById("tableCount").textContent =
+          `${list.length} registro${list.length !== 1 ? "s" : ""}`;
+
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="10">
+      <div class="empty-state"><i class="fas fa-search" style="font-size:36px;opacity:.2;display:block;margin-bottom:12px"></i>
+      <h3>Nenhum resultado</h3><p>Tente ajustar os filtros ou <a href="#" onclick="openClientModal();return false">adicione uma apólice</a>.</p>
+      </div></td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = list
+          .map((p) => {
+            const days = daysUntil(p.vigenciaFinal);
+            const urg = urgencyOf(days);
+            const ucfg = urgencyCfg(urg);
+            const scfg = STATUS_CFG[p.status || "pendente"];
+            const isComplete =
+              p.status === "emitido" || p.status === "cancelado";
+            return `<tr data-id="${p.id}" class="${ucfg.rowCls}">
+      <td class="no-wrap">${formatDate(p.vigenciaFinal)}</td>
+      <td><span class="badge-dias ${ucfg.bg}">${daysLabel(days)}</span></td>
+      <td>
+        <div class="td-cliente" title="${esc(p.cliente)}">${esc(p.cliente)}</div>
+        <div class="td-item" style="display:flex;gap:6px;flex-wrap:wrap">
+          ${p.numeroApolice ? `<span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 6px;border-radius:4px;font-weight:600">Apól. ${esc(p.numeroApolice)}</span>` : ""}
+          ${p.codigoCI ? `<span style="font-size:10px;background:#f3f4f6;color:#374151;padding:1px 6px;border-radius:4px;font-weight:600">CI: ${esc(p.codigoCI)}</span>` : ""}
+        </div>
+      </td>
+      <td class="no-wrap">${esc(p.seguradora)}</td>
+      <td class="no-wrap">${esc(p.ramo)}</td>
+      <td class="td-item" style="max-width:150px" title="${[p.placa, p.marca && p.modelo ? `${p.marca} ${p.modelo}` : p.modelo, p.anoVeiculo, p.item].filter(Boolean).join(" | ")}">
+        ${
+          p.placa
+            ? `<span style="font-weight:700;color:var(--primary);letter-spacing:.5px">${esc(p.placa)}</span>${p.modelo ? `<br><span style="font-size:11px;color:var(--text-muted)">${esc([p.marca, p.modelo, p.anoVeiculo].filter(Boolean).join(" "))}</span>` : ""}`
+            : esc(p.item) || "—"
+        }
+      </td>
+      <td class="no-wrap currency">${fmtCurrency(p.premioTotal)}</td>
+      <td class="no-wrap" style="font-size:12px">${esc(p.vendedor) || "—"}</td>
+      <td><span class="badge-status ${scfg.cls}"><i class="fas ${scfg.icon}"></i> ${scfg.label}</span></td>
+      <td>
+        <div class="action-btns" style="flex-wrap: nowrap; gap: 4px;">
+          ${
+            !isComplete
+              ? `
+          <button class="btn-edit-row" onclick="setStatus('${p.id}','calculado')" title="→ Calculado" style="background:var(--warning-light);color:#92400e;${p.status==='calculado'?'outline:2px solid var(--warning);':''}"><i class="fas fa-calculator"></i></button>
+          <button class="btn-edit-row" onclick="setStatus('${p.id}','transmitido')" title="→ Transmitido" style="background:#dbeafe;color:#1e40af;${p.status==='transmitido'?'outline:2px solid var(--primary);':''}"><i class="fas fa-paper-plane"></i></button>
+          <button class="btn-edit-row" onclick="setStatus('${p.id}','emitido')" title="→ Emitido" style="background:var(--success-light);color:#065f46;${p.status==='emitido'?'outline:2px solid var(--success);':''}"><i class="fas fa-check"></i></button>
+          <button class="btn-edit-row" onclick="setStatus('${p.id}','cancelado')" title="→ Cancelado" style="background:var(--danger-light);color:#991b1b;${p.status==='cancelado'?'outline:2px solid var(--danger);':''}"><i class="fas fa-ban"></i></button>
+          `
+              : `
+          <button class="btn-edit-row" onclick="setStatus('${p.id}','pendente')" title="Reabrir apólice" style="${p.status==='pendente'?'outline:2px solid var(--primary);':''}"><i class="fas fa-redo"></i></button>
+          `
+          }
+          <button class="btn-edit-row" onclick="openClientModal('${p.id}')" title="Editar"><i class="fas fa-edit"></i></button>
+          <button class="btn-del-row" onclick="openDeleteModal('${p.id}')" title="Excluir"><i class="fas fa-trash"></i></button>
+        </div>
+      </td>
+    </tr>`;
+          })
+          .join("");
+
+        // Populate filter dropdowns
+        populateFilters();
+      }
+
+      function setStatus(id, status) {
+        const list = getPolicies();
+        const p = list.find((p) => p.id === id);
+        if (!p) return;
+        p.status = status;
+        p.updatedAt = now();
+        savePolicy(p);
+        renderTable();
+        refreshDashboard();
+        const scfg = STATUS_CFG[status];
+        showToast(`${p.cliente} → ${scfg.label}`, "success");
+      }
+
+      function populateFilters() {
+        const all = getPolicies();
+        const segs = [
+          ...new Set(all.map((p) => p.seguradora).filter(Boolean)),
+        ].sort();
+        const ramos = [
+          ...new Set(all.map((p) => p.ramo).filter(Boolean)),
+        ].sort();
+
+        const fSeg = document.getElementById("filterSeguradora");
+        const fRamo = document.getElementById("filterRamo");
+        const cur1 = fSeg.value,
+          cur2 = fRamo.value;
+
+        fSeg.innerHTML =
+          '<option value="">Todas seguradoras</option>' +
+          segs
+            .map(
+              (s) =>
+                `<option${s === cur1 ? " selected" : ""}>${esc(s)}</option>`,
+            )
+            .join("");
+        fRamo.innerHTML =
+          '<option value="">Todos os ramos</option>' +
+          ramos
+            .map(
+              (r) =>
+                `<option${r === cur2 ? " selected" : ""}>${esc(r)}</option>`,
+            )
+            .join("");
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  CLIENT MODAL
+      // ═══════════════════════════════════════════════════════
+      function openClientModal(id) {
+        const modal = document.getElementById("clientModal");
+        document.getElementById("clientForm").reset();
+        document.getElementById("fVigenciaInicial").value = "";
+
+        if (id) {
+          const p = getPolicies().find((p) => p.id === id);
+          if (!p) return;
+          document.getElementById("modalTitle").textContent = "Editar Apólice";
+          document.getElementById("editId").value = p.id;
+          document.getElementById("fCliente").value = p.cliente || "";
+          document.getElementById("fEndereco").value = p.endereco || "";
+          document.getElementById("fCep").value = p.cep || "";
+          document.getElementById("fTelefone").value = p.telefone || "";
+          document.getElementById("fEmail").value = p.email || "";
+          document.getElementById("fNumeroApolice").value =
+            p.numeroApolice || "";
+          document.getElementById("fCodigoCI").value = p.codigoCI || "";
+          document.getElementById("fSeguradora").value = p.seguradora || "";
+          document.getElementById("fRamo").value = p.ramo || "";
+          document.getElementById("fVigenciaFinal").value =
+            p.vigenciaFinal || "";
+          document.getElementById("fVigenciaInicial").value =
+            p.vigenciaInicial || "";
+          document.getElementById("fPremio").value = p.premioTotal || "";
+          document.getElementById("fComissao").value = p.comissao
+            ? p.comissao > 1
+              ? p.comissao
+              : p.comissao * 100
+            : "";
+          document.getElementById("fItem").value = p.item || "";
+          document.getElementById("fPlaca").value = p.placa || "";
+          document.getElementById("fMarca").value = p.marca || "";
+          document.getElementById("fModelo").value = p.modelo || "";
+          document.getElementById("fAnoVeiculo").value = p.anoVeiculo || "";
+          document.getElementById("fChassi").value = p.chassi || "";
+          document.getElementById("fRenavam").value = p.renavam || "";
+          document.getElementById("fCor").value = p.cor || "";
+          document.getElementById("fVendedor").value = p.vendedor || "";
+          document.getElementById("fObs").value = p.observacoes || "";
+        } else {
+          document.getElementById("modalTitle").textContent = "Nova Apólice";
+          document.getElementById("editId").value = "";
+        }
+
+        // Populate vendedores datalist
+        const vendors = [
+          ...new Set(
+            getPolicies()
+              .map((p) => p.vendedor)
+              .filter(Boolean),
+          ),
+        ].sort();
+        document.getElementById("vendedoresList").innerHTML = vendors
+          .map((v) => `<option value="${esc(v)}">`)
+          .join("");
+
+        modal.style.display = "flex";
+      }
+
+      function closeClientModal() {
+        document.getElementById("clientModal").style.display = "none";
+      }
+      function handleModalBg(e) {
+        if (e.target === document.getElementById("clientModal"))
+          closeClientModal();
+      }
+
+      async function saveClient(e) {
+        e.preventDefault();
+        const id = document.getElementById("editId").value;
+        const vf = document.getElementById("fVigenciaFinal").value;
+        const com = parseFloat(document.getElementById("fComissao").value) || 0;
+
+        const policy = {
+          id: id || uid(),
+          cliente: document
+            .getElementById("fCliente")
+            .value.trim()
+            .toUpperCase(),
+          endereco: document.getElementById("fEndereco").value.trim(),
+          cep: document.getElementById("fCep").value.trim(),
+          telefone: document.getElementById("fTelefone").value.trim(),
+          email: document.getElementById("fEmail").value.trim(),
+          numeroApolice: document.getElementById("fNumeroApolice").value.trim(),
+          codigoCI: document.getElementById("fCodigoCI").value.trim(),
+          seguradora: document.getElementById("fSeguradora").value,
+          ramo: document.getElementById("fRamo").value,
+          vigenciaFinal: vf,
+          vigenciaInicial: document.getElementById("fVigenciaInicial").value,
+          premioTotal:
+            parseFloat(document.getElementById("fPremio").value) || 0,
+          comissao: com > 1 ? com / 100 : com,
+          item: document.getElementById("fItem").value.trim(),
+          // Dados do veículo
+          placa: document.getElementById("fPlaca").value.trim().toUpperCase(),
+          marca: document.getElementById("fMarca").value.trim().toUpperCase(),
+          modelo: document.getElementById("fModelo").value.trim().toUpperCase(),
+          anoVeiculo: document.getElementById("fAnoVeiculo").value.trim(),
+          chassi: document.getElementById("fChassi").value.trim().toUpperCase(),
+          renavam: document.getElementById("fRenavam").value.trim(),
+          cor: document.getElementById("fCor").value.trim().toUpperCase(),
+          vendedor: document
+            .getElementById("fVendedor")
+            .value.trim()
+            .toUpperCase(),
+          observacoes: document.getElementById("fObs").value.trim(),
+          status: id
+            ? getPolicies().find((p) => p.id === id)?.status || "pendente"
+            : "pendente",
+        };
+
+        savePolicy(policy);
+        closeClientModal();
+        renderTable();
+        refreshDashboard();
+        showToast(
+          id ? "Apólice atualizada!" : "Apólice cadastrada!",
+          "success",
+        );
+
+        // Auto-registra o cliente na tabela de Clientes se ainda não existir
+        if (!clientsCache.find(c => c.nome === policy.cliente)) {
+          try {
+            const r = await fetch('/api/clients', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                nome:     policy.cliente,
+                telefone: policy.telefone || '',
+                email:    policy.email    || '',
+                ativo:    'SIM',
+              })
+            });
+            if (r.ok) {
+              const created = await r.json();
+              clientsCache.push(created);
+              clientsCache.sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
+              renderClientsTable();
+            }
+          } catch (err) {
+            console.error('Auto-registro de cliente falhou:', err);
+          }
+        }
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  DELETE MODAL
+      // ═══════════════════════════════════════════════════════
+      function openDeleteModal(id) {
+        const p = getPolicies().find((p) => p.id === id);
+        if (!p) return;
+        deleteTargetId = id;
+        document.getElementById("deleteClientName").textContent = p.cliente;
+        document.getElementById("deleteModal").style.display = "flex";
+      }
+      function closeDeleteModal() {
+        document.getElementById("deleteModal").style.display = "none";
+        deleteTargetId = null;
+      }
+      function handleDeleteModalBg(e) {
+        if (e.target === document.getElementById("deleteModal"))
+          closeDeleteModal();
+      }
+      function confirmDelete() {
+        if (!deleteTargetId) return;
+        const p = getPolicies().find((p) => p.id === deleteTargetId);
+        deletePolicy(deleteTargetId);
+        closeDeleteModal();
+        renderTable();
+        refreshDashboard();
+        showToast(`${p?.cliente || "Apólice"} excluída.`, "warning");
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  NOTIFICATION PANEL
+      // ═══════════════════════════════════════════════════════
+      function openNotifPanel() {
+        const policies = getPolicies()
+          .filter((p) => {
+            if (p.status === "emitido" || p.status === "cancelado")
+              return false;
+            const d = daysUntil(p.vigenciaFinal);
+            return d !== null && d <= 15;
+          })
+          .sort(
+            (a, b) => daysUntil(a.vigenciaFinal) - daysUntil(b.vigenciaFinal),
+          );
+
+        const body = document.getElementById("notifPanelBody");
+        if (!policies.length) {
+          body.innerHTML =
+            '<div class="empty-state"><i class="fas fa-bell-slash" style="font-size:40px;opacity:.2;display:block;margin-bottom:12px"></i><h3>Sem alertas</h3><p>Nenhuma renovação urgente no momento.</p></div>';
+        } else {
+          body.innerHTML = policies
+            .map((p) => {
+              const days = daysUntil(p.vigenciaFinal);
+              const urg = urgencyOf(days);
+              const cfg = urgencyCfg(urg);
+              return `<div class="alert-card ${cfg.cls}" style="margin-bottom:8px" onclick="goToPolicy('${p.id}');closeNotifPanel()">
+        <div class="alert-dias">${daysLabel(days)}</div>
+        <div class="alert-info">
+          <div class="alert-cliente">${esc(p.cliente)}</div>
+          <div class="alert-meta">${esc(p.seguradora)} · ${esc(p.ramo)} · ${formatDate(p.vigenciaFinal)}</div>
+        </div>
+        <span class="badge-status ${STATUS_CFG[p.status || "pendente"].cls}">
+          ${STATUS_CFG[p.status || "pendente"].label}
+        </span>
+      </div>`;
+            })
+            .join("");
+        }
+        document.getElementById("notifPanel").style.display = "flex";
+      }
+      function closeNotifPanel() {
+        document.getElementById("notifPanel").style.display = "none";
+      }
+      document
+        .getElementById("btnNotifBell")
+        .addEventListener("click", openNotifPanel);
+
+      // ═══════════════════════════════════════════════════════
+      //  TOAST
+      // ═══════════════════════════════════════════════════════
+      function showToast(msg, type = "info") {
+        const container = document.getElementById("toastContainer");
+        const icons = {
+          success: "fa-check-circle",
+          error: "fa-exclamation-circle",
+          warning: "fa-exclamation-triangle",
+          info: "fa-info-circle",
+        };
+        const t = document.createElement("div");
+        t.className = `toast ${type}`;
+        t.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i><span>${esc(msg)}</span><span class="toast-close" onclick="this.parentElement.remove()">✕</span>`;
+        container.appendChild(t);
+        setTimeout(() => t.remove(), 4000);
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  EXCEL IMPORT
+      // ═══════════════════════════════════════════════════════
+      const dropZone = document.getElementById("dropZone");
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("drag-over");
+      });
+      dropZone.addEventListener("dragleave", () =>
+        dropZone.classList.remove("drag-over"),
+      );
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("drag-over");
+        const f = e.dataTransfer.files[0];
+        if (f) processExcelFile(f);
+      });
+      function handleFileInput(e) {
+        const f = e.target.files[0];
+        if (f) processExcelFile(f);
+        e.target.value = "";
+      }
+
+      function processExcelFile(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            // cellDates:true → SheetJS retorna Date objects (UTC midnight) para células de data
+            const wb = XLSX.read(new Uint8Array(e.target.result), {
+              type: "array",
+              cellDates: true,
+            });
+
+            // Normaliza string: maiúsculas + remove acentos (ex: ANALÍTICO → ANALITICO)
+            const norm = (s) =>
+              String(s || "")
+                .toUpperCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+
+            // Encontra a aba ANALITICO (com ou sem acento), senão usa a primeira
+            const sheetName =
+              wb.SheetNames.find((n) => norm(n) === "ANALITICO") ||
+              wb.SheetNames[0];
+            const ws = wb.Sheets[sheetName];
+
+            // raw:true → preserva tipos nativos (Date, Number, String) sem formatação
+            const rows = XLSX.utils.sheet_to_json(ws, {
+              header: 1,
+              raw: true,
+              cellDates: true,
+            });
+
+            if (!rows.length) {
+              showToast("Planilha vazia!", "error");
+              return;
+            }
+
+            // Detecta a linha de cabeçalho (procura linha com VIGENCIA + CLIENTE + SEGURADORA)
+            let headerRow = 0;
+            const kwds = ["VIGENCIA", "CLIENTE", "SEGURADORA"];
+            for (let i = 0; i < Math.min(5, rows.length); i++) {
+              const rowStr = (rows[i] || []).map((c) => norm(c)).join(" ");
+              if (kwds.every((k) => rowStr.includes(k))) {
+                headerRow = i;
+                break;
+              }
+            }
+
+            // Cabeçalhos normalizados (sem acento, maiúsculos) para matching robusto
+            const normHeaders = (rows[headerRow] || []).map((h) => norm(h));
+            const dataRows = rows
+              .slice(headerRow + 1)
+              .filter((r) => r && r.some((c) => c != null && c !== ""));
+
+            // Mapa de colunas — aliases já sem acento pois normHeaders também não tem
+            const ci = {};
+            const colMap = {
+              vigenciaFinal: [
+                "VIGENCIA FINAL",
+                "DATA FINAL",
+                "FIM VIGENCIA",
+                "VENCIMENTO",
+              ],
+              cliente: ["CLIENTE", "NOME"],
+              seguradora: ["SEGURADORA", "CIA", "COMPANHIA"],
+              ramo: ["RAMO", "PRODUTO", "TIPO"],
+              premioTotal: [
+                "PREMIO TOTAL",
+                "PREMIO",
+                "VALOR TOTAL",
+                "VALOR PREMIO",
+              ],
+              comissao: ["COMISSAO", "COMIS"],
+              item: ["ITEM", "VEICULO", "PLACA", "ENDERECO", "DESCRICAO"],
+              vendedor: ["TODOS VENDEDORES", "VENDEDOR", "CORRETOR"],
+              observacoes: ["OBSERVACOES", "OBS", "NOTA", "OBSERVACAO"],
+            };
+            Object.entries(colMap).forEach(([key, aliases]) => {
+              ci[key] = aliases.reduce((found, alias) => {
+                if (found >= 0) return found;
+                // Compara headers normalizados com alias (também já normalizado)
+                const idx = normHeaders.findIndex((h) => h.includes(alias));
+                return idx >= 0 ? idx : found;
+              }, -1);
+            });
+
+            const existing = getPolicies();
+            importBuffer = [];
+
+            dataRows.forEach((row) => {
+              // getRaw: valor nativo da célula (Date, Number, String ou null)
+              const getRaw = (i) => (i >= 0 && i < row.length ? row[i] : null);
+              // getStr: valor como string limpa
+              const getStr = (i) => {
+                const v = getRaw(i);
+                return v == null || (typeof v === "number" && isNaN(v))
+                  ? ""
+                  : String(v).trim();
+              };
+
+              // Cliente é obrigatório
+              const cliente = getStr(ci.cliente).toUpperCase();
+              if (!cliente) return;
+
+              // Vigência Final: Date object (via cellDates) → ISO string sem fuso
+              const vfRaw = getRaw(ci.vigenciaFinal);
+              const vfStr = toISODate(vfRaw); // toISODate usa getUTC* para Date objects
+
+              // Vigência Inicial = Vigência Final − 365 dias (aritmética local)
+              let viStr = "";
+              if (vfStr) {
+                const [y, m, d] = vfStr.split("-").map(Number);
+                const vi = new Date(y, m - 1, d - 365);
+                viStr = `${vi.getFullYear()}-${String(vi.getMonth() + 1).padStart(2, "0")}-${String(vi.getDate()).padStart(2, "0")}`;
+              }
+
+              // Prêmio Total: vem como Number nativo com raw:true
+              const premRaw = getRaw(ci.premioTotal);
+              let prem = 0;
+              if (typeof premRaw === "number" && !isNaN(premRaw)) {
+                prem = premRaw;
+              } else if (premRaw) {
+                prem =
+                  parseFloat(
+                    String(premRaw)
+                      .replace(/[R$\s.]/g, "")
+                      .replace(",", "."),
+                  ) || 0;
+              }
+
+              // Comissão: vem como 0.18 (decimal) — converte para fração se vier como %
+              const comRaw = getRaw(ci.comissao);
+              let comVal = 0;
+              if (typeof comRaw === "number" && !isNaN(comRaw)) {
+                comVal = comRaw > 1 ? comRaw / 100 : comRaw;
+              } else if (comRaw) {
+                const n =
+                  parseFloat(
+                    String(comRaw).replace("%", "").replace(",", "."),
+                  ) || 0;
+                comVal = n > 1 ? n / 100 : n;
+              }
+
+              // Verifica duplicata: mesmo cliente + seguradora + vigência final
+              const seguradora = getStr(ci.seguradora).toUpperCase();
+              const isDup = existing.some(
+                (p) =>
+                  p.cliente === cliente &&
+                  p.seguradora === seguradora &&
+                  p.vigenciaFinal === vfStr,
+              );
+
+              importBuffer.push({
+                id: uid(),
+                cliente,
+                seguradora,
+                ramo: getStr(ci.ramo).toUpperCase(),
+                vigenciaFinal: vfStr,
+                vigenciaInicial: viStr,
+                premioTotal: prem,
+                comissao: comVal,
+                item: getStr(ci.item),
+                vendedor: getStr(ci.vendedor).toUpperCase(),
+                observacoes: getStr(ci.observacoes),
+                status: "pendente",
+                _isDup: isDup,
+              });
+            });
+
+            importBuffer = enrichWithClientData(importBuffer);
+            showImportPreview();
+          } catch (err) {
+            console.error("Erro ao importar:", err);
+            showToast("Erro ao ler a planilha: " + err.message, "error");
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      // ══════════════════════════════════════════════════════════════
+      //  ENRIQUECIMENTO: herda dados do cliente de registros existentes
+      // ══════════════════════════════════════════════════════════════
+      function enrichWithClientData(buffer) {
+        // ── Fonte 1: tabela Cliente (telefone, e-mail, cidade) ──
+        const clienteRegMap = {};
+        clientsCache.forEach((c) => {
+          if (c.nome) clienteRegMap[c.nome] = c;
+        });
+
+        // ── Fonte 2: apólices existentes (veículo, endereço, codigoCI) ──
+        const existing = getPolicies();
+        const policyMap = {};
+        existing.forEach((p) => {
+          if (!p.cliente) return;
+          if (!policyMap[p.cliente]) policyMap[p.cliente] = [];
+          policyMap[p.cliente].push(p);
+        });
+        Object.keys(policyMap).forEach((k) =>
+          policyMap[k].sort((a, b) =>
+            (b.updatedAt || b.createdAt || "").localeCompare(
+              a.updatedAt || a.createdAt || "",
+            ),
+          ),
+        );
+
+        // Campos herdados da tabela Cliente (cadastro)
+        const PERSONAL_FIELDS = ["telefone", "email"];
+        // Campos herdados de apólices existentes (veículo + endereço)
+        const POLICY_FIELDS = [
+          "endereco",
+          "cep",
+          "placa",
+          "marca",
+          "modelo",
+          "anoVeiculo",
+          "chassi",
+          "renavam",
+          "cor",
+          "codigoCI",
+        ];
+
+        return buffer.map((p) => {
+          const inherited = {};
+          const inheritedFields = [];
+
+          // Etapa 1: dados pessoais do cadastro de clientes
+          const clienteReg = clienteRegMap[p.cliente];
+          if (clienteReg) {
+            PERSONAL_FIELDS.forEach((field) => {
+              if (!p[field] && clienteReg[field]) {
+                inherited[field] = clienteReg[field];
+                inheritedFields.push(field);
+              }
+            });
+          }
+
+          // Etapa 2: veículo e endereço das apólices existentes
+          const candidatos = policyMap[p.cliente];
+          if (candidatos && candidatos.length) {
+            const source = candidatos[0];
+            [...PERSONAL_FIELDS, ...POLICY_FIELDS].forEach((field) => {
+              if (!p[field] && !inherited[field] && source[field]) {
+                inherited[field] = source[field];
+                inheritedFields.push(field);
+              }
+            });
+          }
+
+          return {
+            ...p,
+            ...inherited,
+            _enriched: inheritedFields.length > 0,
+            _enrichedFields: inheritedFields,
+          };
+        });
+      }
+
+      function showImportPreview() {
+        if (!importBuffer.length) {
+          showToast("Nenhum dado encontrado na planilha.", "warning");
+          return;
+        }
+
+        const newCount = importBuffer.filter((p) => !p._isDup).length;
+        const dupCount = importBuffer.filter((p) => p._isDup).length;
+        const enrichedCount = importBuffer.filter((p) => p._enriched).length;
+
+        // Agrupar por mês/ano para o resumo
+        const summaryMap = {};
+        importBuffer.forEach((p) => {
+          if (!p.vigenciaFinal) return;
+          const key = p.vigenciaFinal.substring(0, 7); // YYYY-MM
+          summaryMap[key] = (summaryMap[key] || 0) + 1;
+        });
+
+        const monthsBr = {
+          "01": "Jan",
+          "02": "Fev",
+          "03": "Mar",
+          "04": "Abr",
+          "05": "Mai",
+          "06": "Jun",
+          "07": "Jul",
+          "08": "Ago",
+          "09": "Set",
+          10: "Out",
+          11: "Nov",
+          12: "Dez",
+        };
+        const summaryHtml = Object.entries(summaryMap)
+          .sort()
+          .map(([k, v]) => {
+            const [y, m] = k.split("-");
+            return `<span class="badge-status badge-pendente" style="margin-right:5px; margin-bottom:5px; padding: 5px 10px;">
+      ${monthsBr[m] || m}/${y}: <strong>${v}</strong>
+    </span>`;
+          })
+          .join("");
+
+        document.getElementById("importPreviewTitle").innerHTML =
+          `<div class="mb-2"><i class="fas fa-table text-primary"></i> Prévia: ${importBuffer.length} registros</div>
+     <div style="margin-bottom:15px">${summaryHtml}</div>
+     <span class="count-badge">${newCount} novos</span>
+     ${dupCount ? `<span class="count-badge" style="background:var(--warning-light);color:var(--warning)">${dupCount} duplicatas</span>` : ""}
+     ${enrichedCount ? `<span class="count-badge" style="background:#eff6ff;color:var(--primary);margin-left:4px"><i class="fas fa-magic" style="font-size:10px"></i> ${enrichedCount} enriquecidos</span>` : ""}`;
+
+        const head = document.getElementById("previewHead");
+        head.innerHTML = [
+          "#",
+          "Cliente",
+          "Seguradora",
+          "Ramo",
+          "Vigência Final",
+          "Prêmio",
+          "Vendedor",
+          "Dados Herdados",
+          "Dup?",
+        ]
+          .map((h) => `<th>${h}</th>`)
+          .join("");
+
+        const body = document.getElementById("previewBody");
+        body.innerHTML =
+          importBuffer
+            .slice(0, 50)
+            .map((p, i) => {
+              // Mini-resumo dos campos herdados do cadastro existente
+              const parts = [];
+              if (p._enriched) {
+                if (p.telefone)
+                  parts.push(
+                    `<i class="fas fa-phone" style="font-size:10px"></i> ${esc(p.telefone)}`,
+                  );
+                if (p.email)
+                  parts.push(
+                    `<i class="fas fa-envelope" style="font-size:10px"></i> ${esc(p.email)}`,
+                  );
+                if (p.placa)
+                  parts.push(
+                    `<i class="fas fa-car" style="font-size:10px"></i> ${esc(p.placa)}`,
+                  );
+              }
+              const enrichedCell = p._enriched
+                ? `<span style="color:var(--primary);font-size:11px;line-height:1.7">${parts.join("<br>")}</span>`
+                : `<span style="color:var(--text-muted);font-size:11px">—</span>`;
+              return `
+    <tr class="${p._isDup ? "preview-row-dup" : "preview-row-new"}">
+      <td>${i + 1}</td>
+      <td>${esc(p.cliente)}</td>
+      <td>${esc(p.seguradora)}</td>
+      <td>${esc(p.ramo)}</td>
+      <td>${formatDate(p.vigenciaFinal)}</td>
+      <td>${fmtCurrency(p.premioTotal)}</td>
+      <td>${esc(p.vendedor) || "—"}</td>
+      <td>${enrichedCell}</td>
+      <td>${p._isDup ? '<span style="color:var(--warning);font-weight:600">Duplic.</span>' : '<span style="color:var(--success)">Novo</span>'}</td>
+    </tr>`;
+            })
+            .join("") +
+          (importBuffer.length > 50
+            ? `<tr><td colspan="9" style="text-align:center;color:var(--text-muted);font-size:12px">… e mais ${importBuffer.length - 50} registros</td></tr>`
+            : "");
+
+        document.getElementById("importPreviewArea").style.display = "block";
+      }
+
+      function cancelImport() {
+        importBuffer = [];
+        document.getElementById("importPreviewArea").style.display = "none";
+        document.getElementById("fileInput").value = "";
+      }
+
+      async function confirmImport() {
+        if (!importBuffer.length) return;
+        const newOnes = importBuffer
+          .filter((p) => !p._isDup)
+          .map((p) => {
+            const { _isDup, _enriched, _enrichedFields, ...rest } = p;
+            return { ...rest, createdAt: now(), updatedAt: now() };
+          });
+
+        const btn = document.getElementById("btnConfirmImport");
+        if (btn) btn.disabled = true;
+
+        try {
+          const res = await fetch("/api/policies/import", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newOnes),
+          });
+
+          if (res.ok) {
+            const data = await res.json();
+            showToast(data.message, "success");
+            cancelImport();
+            await loadPoliciesFromServer(); // Recarrega os dados do banco
+
+            // Auto-registra clientes novos encontrados nas apólices importadas
+            const novosNomes = [...new Set(newOnes.map(p => p.cliente).filter(Boolean))]
+              .filter(nome => !clientsCache.find(c => c.nome === nome));
+            if (novosNomes.length > 0) {
+              const clientesParaAdd = novosNomes.map(nome => {
+                const p = newOnes.find(pol => pol.cliente === nome) || {};
+                return { nome, telefone: p.telefone || '', email: p.email || '', ativo: 'SIM' };
+              });
+              try {
+                const rc = await fetch('/api/clients/import', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(clientesParaAdd)
+                });
+                if (rc.ok) {
+                  await loadClientsFromServer();
+                  if (novosNomes.length > 0) {
+                    showToast(`👤 ${novosNomes.length} novo(s) cliente(s) registrado(s) automaticamente.`, 'success');
+                  }
+                }
+              } catch (err) {
+                console.error('Auto-registro de clientes falhou:', err);
+              }
+            }
+          } else {
+            showToast("Erro ao importar apólices.", "error");
+          }
+        } catch (err) {
+          console.error(err);
+          showToast("Erro de conexão ao importar.", "error");
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  CLEAR DATA
+      // ═══════════════════════════════════════════════════════
+      function clearAllData() {
+        alert(
+          "Por motivos de segurança, a limpeza total de dados foi desativada na versão servidor do sistema.",
+        );
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  NOTIFICATIONS
+      // ═══════════════════════════════════════════════════════
+      function getNotifStore() {
+        try {
+          return JSON.parse(localStorage.getItem(NOTIF_KEY)) || {};
+        } catch {
+          return {};
+        }
+      }
+      function saveNotifStore(obj) {
+        localStorage.setItem(NOTIF_KEY, JSON.stringify(obj));
+      }
+
+      async function requestNotifPermission() {
+        if (!("Notification" in window)) return;
+        if (Notification.permission === "default") {
+          await Notification.requestPermission();
+        }
+      }
+
+      function checkNotifications() {
+        const policies = getPolicies();
+        const store = getNotifStore();
+        const todayStr = new Date().toISOString().split("T")[0];
+        let changed = false;
+
+        policies.forEach((p) => {
+          if (p.status === "emitido" || p.status === "cancelado") return;
+          const days = daysUntil(p.vigenciaFinal);
+          if (days === null) return;
+
+          [15, 5, 1].forEach((trigger) => {
+            if (days !== trigger) return;
+            const key = `${p.id}_${trigger}`;
+            if (store[key] === todayStr) return; // already sent today
+
+            sendBrowserNotif(p, days);
+            store[key] = todayStr;
+            changed = true;
+          });
+        });
+
+        if (changed) saveNotifStore(store);
+      }
+
+      function sendBrowserNotif(policy, days) {
+        if (
+          !("Notification" in window) ||
+          Notification.permission !== "granted"
+        )
+          return;
+        const urgMap = { 1: "🚨 CRÍTICO", 5: "🔴 URGENTE", 15: "🟡 ATENÇÃO" };
+        const prefix = urgMap[days] || "⚠️";
+        const title = `${prefix} – Renovação em ${days} dia${days !== 1 ? "s" : ""}`;
+        const body = `${policy.cliente}\n${policy.seguradora} · ${policy.ramo}\nVigência: ${formatDate(policy.vigenciaFinal)}`;
+
+        if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage({
+            type: "SHOW_NOTIFICATION",
+            payload: {
+              title,
+              body,
+              tag: `renova-${policy.id}-${days}`,
+              data: { policyId: policy.id },
+            },
+          });
+        } else {
+          new Notification(title, { body, tag: `renova-${policy.id}-${days}` });
+        }
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  EXPORT CSV
+      // ═══════════════════════════════════════════════════════
+      function exportCSV() {
+        const policies = getPolicies();
+        if (!policies.length) {
+          showToast("Nenhum dado para exportar.", "warning");
+          return;
+        }
+
+        const headers = [
+          "Cliente",
+          "Seguradora",
+          "Ramo",
+          "Item",
+          "Vigência Inicial",
+          "Vigência Final",
+          "Dias p/ Renovação",
+          "Prêmio Total",
+          "Comissão",
+          "Vendedor",
+          "Status",
+          "Observações",
+        ];
+        const rows = policies.map((p) => [
+          p.cliente,
+          p.seguradora,
+          p.ramo,
+          p.item,
+          formatDate(p.vigenciaInicial),
+          formatDate(p.vigenciaFinal),
+          daysUntil(p.vigenciaFinal) ?? "",
+          p.premioTotal,
+          p.comissao ? (p.comissao * 100).toFixed(2) + "%" : "",
+          p.vendedor,
+          STATUS_CFG[p.status || "pendente"].label,
+          p.observacoes,
+        ]);
+
+        const csv = [headers, ...rows]
+          .map((r) =>
+            r.map((c) => `"${String(c || "").replace(/"/g, '""')}"`).join(","),
+          )
+          .join("\n");
+        const blob = new Blob(["\uFEFF" + csv], {
+          type: "text/csv;charset=utf-8;",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `renovacoes_${new Date().toLocaleDateString("pt-BR").replace(/\//g, "-")}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Exportação concluída!", "success");
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  PDF UPLOAD (INTELIGÊNCIA ARTIFICIAL)
+      // ═══════════════════════════════════════════════════════
+      async function handlePdfUpload(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append("pdf", file);
+
+        showToast("🪄 Lendo PDF com Inteligência Artificial…", "info");
+
+        try {
+          const response = await fetch("/api/upload-pdf", {
+            method: "POST",
+            body: formData,
+          });
+
+          if (!response.ok)
+            throw new Error("Falha ao processar o PDF no servidor.");
+
+          const data = await response.json();
+
+          // Abre o modal limpo
+          openClientModal();
+
+          // ── Dados pessoais ──
+          const set = (id, val) => {
+            if (val) document.getElementById(id).value = val;
+          };
+          set("fCliente", data.cliente);
+          set("fEndereco", data.endereco);
+          set("fCep", data.cep);
+          set("fTelefone", data.telefone);
+          set("fEmail", data.email);
+
+          // ── Prêmio / Comissão ──
+          if (data.premioTotal && data.premioTotal > 0) {
+            document.getElementById("fPremio").value = data.premioTotal;
+          }
+          if (data.comissao && data.comissao > 0) {
+            const comPct =
+              data.comissao <= 1
+                ? (data.comissao * 100).toFixed(2)
+                : data.comissao;
+            document.getElementById("fComissao").value = comPct;
+          }
+
+          // ── Seguradora ──
+          if (data.seguradora) {
+            const seg = data.seguradora.toUpperCase();
+            const selectSeg = document.getElementById("fSeguradora");
+            const opt = Array.from(selectSeg.options).find(
+              (o) =>
+                o.value.toUpperCase().includes(seg) ||
+                seg.includes(o.value.toUpperCase().replace(" ", "")),
+            );
+            if (opt) selectSeg.value = opt.value;
+            else selectSeg.value = "OUTRAS";
+          }
+
+          // ── Ramo ──
+          if (data.ramo) {
+            const selectRamo = document.getElementById("fRamo");
+            const ramo = data.ramo.toUpperCase();
+            const optR = Array.from(selectRamo.options).find(
+              (o) =>
+                o.value.toUpperCase().includes(ramo) ||
+                ramo.includes(o.value.toUpperCase()),
+            );
+            if (optR) selectRamo.value = optR.value;
+          }
+
+          // ── Vigência ──
+          if (data.vigenciaFinal) {
+            document.getElementById("fVigenciaFinal").value =
+              data.vigenciaFinal;
+            if (data.vigenciaInicial) {
+              document.getElementById("fVigenciaInicial").value =
+                data.vigenciaInicial;
+            } else {
+              calcVigenciaInicial();
+            }
+          }
+
+          // ── Dados do veículo ──
+          set("fPlaca", data.placa);
+          set("fMarca", data.marca);
+          set("fModelo", data.modelo);
+          set("fAnoVeiculo", data.anoVeiculo);
+          set("fChassi", data.chassi);
+          set("fRenavam", data.renavam);
+          set("fCor", data.cor);
+
+          // ── Item geral (residência, viagem, etc.) ──
+          if (data.item && !data.placa) {
+            document.getElementById("fItem").value = data.item;
+          }
+
+          // ── Observações adicionais ──
+          if (data.observacoes) {
+            document.getElementById("fObs").value = data.observacoes;
+          }
+
+          // ── Resumo do que foi extraído ──
+          const encontrados = [];
+          if (data.cliente) encontrados.push("Nome");
+          if (data.telefone) encontrados.push("Telefone");
+          if (data.email) encontrados.push("E-mail");
+          if (data.endereco) encontrados.push("Endereço");
+          if (data.placa) encontrados.push(`Placa (${data.placa})`);
+          if (data.modelo)
+            encontrados.push(
+              `Veículo (${[data.marca, data.modelo, data.anoVeiculo].filter(Boolean).join(" ")})`,
+            );
+          if (data.chassi) encontrados.push("Chassi");
+          if (data.renavam) encontrados.push("RENAVAM");
+          if (data.vigenciaFinal) encontrados.push("Vigência");
+          if (data.premioTotal > 0) encontrados.push("Prêmio");
+
+          showToast(`✅ Extraído: ${encontrados.join(" · ")}`, "success");
+        } catch (error) {
+          console.error(error);
+          showToast("❌ Erro na extração: " + error.message, "error");
+        } finally {
+          e.target.value = "";
+        }
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  CLIENTES — Novo Cliente Manual
+      // ═══════════════════════════════════════════════════════
+      function openNovoClienteModal() {
+        // Limpa todos os campos
+        ['ncNome','ncCpfCnpj','ncTelefone','ncEmail','ncCidade','ncEstado','ncNascimento','ncProfissao','ncVendedor'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        ['ncTipoPessoa','ncSexo'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        const ativoEl = document.getElementById('ncAtivo');
+        if (ativoEl) ativoEl.value = 'SIM';
+        document.getElementById('novoClienteModal').style.display = 'flex';
+        setTimeout(() => document.getElementById('ncNome')?.focus(), 100);
+      }
+
+      function closeNovoClienteModal() {
+        document.getElementById('novoClienteModal').style.display = 'none';
+      }
+
+      async function saveNovoCliente() {
+        const nome = (document.getElementById('ncNome').value || '').trim().toUpperCase();
+        if (!nome) {
+          showToast('O nome do cliente é obrigatório.', 'error');
+          document.getElementById('ncNome').focus();
+          return;
+        }
+        // Verifica duplicata local
+        if (clientsCache.find(c => c.nome === nome)) {
+          showToast(`"${nome}" já está cadastrado.`, 'warning');
+          return;
+        }
+
+        const payload = {
+          nome,
+          tipoPessoa: document.getElementById('ncTipoPessoa').value,
+          cpfCnpj:    document.getElementById('ncCpfCnpj').value.trim(),
+          ativo:      document.getElementById('ncAtivo').value,
+          sexo:       document.getElementById('ncSexo').value,
+          cidade:     document.getElementById('ncCidade').value.trim().toUpperCase(),
+          estado:     document.getElementById('ncEstado').value.trim().toUpperCase(),
+          telefone:   document.getElementById('ncTelefone').value.trim(),
+          email:      document.getElementById('ncEmail').value.trim(),
+          nascimento: document.getElementById('ncNascimento').value.trim(),
+          profissao:  document.getElementById('ncProfissao').value.trim().toUpperCase(),
+          vendedor:   document.getElementById('ncVendedor').value.trim().toUpperCase(),
+        };
+
+        const btn = document.getElementById('btnSalvarNovoCliente');
+        if (btn) btn.disabled = true;
+
+        try {
+          const res = await fetch('/api/clients', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const created = await res.json();
+            clientsCache.push(created);
+            clientsCache.sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
+            renderClientsTable();
+            closeNovoClienteModal();
+            showToast(`✅ Cliente ${nome} cadastrado!`, 'success');
+          } else {
+            showToast('Erro ao cadastrar cliente.', 'error');
+          }
+        } catch (err) {
+          showToast('Erro de conexão.', 'error');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  CLIENTES — Carga e renderização
+      // ═══════════════════════════════════════════════════════
+      async function loadClientsFromServer() {
+        try {
+          const res = await fetch("/api/clients");
+          if (res.ok) {
+            clientsCache = await res.json();
+            renderClientsTable();
+            const badge = document.getElementById("tabBadgeClientes");
+            const countEl = document.getElementById("clientesCount");
+            if (clientsCache.length > 0) {
+              if (badge) {
+                badge.style.display = "";
+                badge.textContent = clientsCache.length;
+              }
+              if (countEl) {
+                countEl.style.display = "";
+                countEl.textContent = clientsCache.length;
+              }
+            }
+          }
+        } catch (err) {
+          console.error("Erro ao carregar clientes:", err);
+        }
+      }
+
+      function sortClientsTable(field) {
+        if (clientSortField === field) {
+          clientSortDir = clientSortDir === "asc" ? "desc" : "asc";
+        } else {
+          clientSortField = field;
+          clientSortDir = "asc";
+        }
+        renderClientsTable();
+      }
+
+      function renderClientsTable() {
+        const q = (document.getElementById("clienteSearch")?.value || "")
+          .toLowerCase()
+          .trim();
+
+        let filtered = clientsCache.filter(
+          (c) =>
+            !q ||
+            (c.nome || "").toLowerCase().includes(q) ||
+            (c.cpfCnpj || "").toLowerCase().includes(q) ||
+            (c.email || "").toLowerCase().includes(q) ||
+            (c.telefone || "").toLowerCase().includes(q) ||
+            (c.cidade || "").toLowerCase().includes(q) ||
+            (c.vendedor || "").toLowerCase().includes(q),
+        );
+
+        // Ordenação
+        filtered.sort((a, b) => {
+          const va = (a[clientSortField] || "").toLowerCase();
+          const vb = (b[clientSortField] || "").toLowerCase();
+          return clientSortDir === "asc"
+            ? va.localeCompare(vb)
+            : vb.localeCompare(va);
+        });
+
+        const tbody = document.getElementById("clientesBody");
+        const countEl = document.getElementById("clientesCount");
+        const tableCount = document.getElementById("clientesTableCount");
+        const badge = document.getElementById("tabBadgeClientes");
+
+        if (countEl) {
+          countEl.style.display = clientsCache.length ? "" : "none";
+          countEl.textContent = clientsCache.length;
+        }
+        if (badge) {
+          badge.style.display = clientsCache.length ? "" : "none";
+          badge.textContent = clientsCache.length;
+        }
+        if (tableCount)
+          tableCount.textContent = `${filtered.length} cliente${filtered.length !== 1 ? "s" : ""}${q ? ` (de ${clientsCache.length} total)` : ""}`;
+
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="9" class="empty-state">
+      <i class="fas fa-users"></i>
+      <h3>${q ? 'Nenhum resultado para "' + esc(q) + '"' : "Nenhum cliente cadastrado"}</h3>
+      <p>${q ? "Tente outro termo de busca." : "Clique em <strong>Importar Excel de Clientes</strong> para começar."}</p>
+    </td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map((c) => {
+            const ativoHtml =
+              c.ativo === "SIM"
+                ? `<span class="badge-status badge-ativo"><i class="fas fa-check" style="font-size:9px"></i> Ativo</span>`
+                : `<span class="badge-status badge-inativo">Inativo</span>`;
+            const cidadeEstado =
+              [c.cidade, c.estado].filter(Boolean).join(" / ") || "—";
+            return `
+    <tr>
+      <td class="td-cliente">${esc(c.nome)}</td>
+      <td style="font-size:12px; color:var(--text-muted); white-space:nowrap">${esc(c.cpfCnpj) || "—"}</td>
+      <td style="font-size:12px; white-space:nowrap">${esc(c.telefone) || "—"}</td>
+      <td style="font-size:12px">${esc(c.email) || "—"}</td>
+      <td style="font-size:12px">${esc(cidadeEstado)}</td>
+      <td style="font-size:12px">${esc(c.tipoPessoa) || "—"}</td>
+      <td>${ativoHtml}</td>
+      <td style="font-size:12px">${esc(c.vendedor) || "—"}</td>
+      <td>
+        <button class="btn-del-row" onclick="deleteCliente('${c.id}')" title="Remover cliente">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      </td>
+    </tr>`;
+          })
+          .join("");
+      }
+
+      async function deleteCliente(id) {
+        if (!confirm("Remover este cliente do cadastro?")) return;
+        try {
+          await fetch(`/api/clients/${id}`, { method: "DELETE" });
+          clientsCache = clientsCache.filter((c) => c.id !== id);
+          renderClientsTable();
+          showToast("Cliente removido.", "success");
+        } catch (err) {
+          showToast("Erro ao remover cliente.", "error");
+        }
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  CLIENTES — Importação do Excel
+      // ═══════════════════════════════════════════════════════
+      function processClientExcel(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        event.target.value = "";
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const norm = (s) =>
+              String(s || "")
+                .toUpperCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+            const wb = XLSX.read(new Uint8Array(e.target.result), {
+              type: "array",
+              cellDates: true,
+            });
+
+            // Aba ANALÍTICO (com ou sem acento)
+            const sheetName =
+              wb.SheetNames.find((n) => norm(n) === "ANALITICO") ||
+              wb.SheetNames[0];
+            const ws = wb.Sheets[sheetName];
+            const rows = XLSX.utils.sheet_to_json(ws, {
+              header: 1,
+              raw: true,
+              cellDates: true,
+            });
+
+            if (!rows.length) {
+              showToast("Planilha vazia!", "error");
+              return;
+            }
+
+            // Detecta linha de cabeçalho procurando CLIENTE + TELEFONE ou E-MAIL
+            let headerRow = 0;
+            for (let i = 0; i < Math.min(5, rows.length); i++) {
+              const rowStr = (rows[i] || []).map((c) => norm(c)).join(" ");
+              if (
+                rowStr.includes("CLIENTE") &&
+                (rowStr.includes("TELEFONE") ||
+                  rowStr.includes("EMAIL") ||
+                  rowStr.includes("E-MAIL") ||
+                  rowStr.includes("E MAIL"))
+              ) {
+                headerRow = i;
+                break;
+              }
+            }
+
+            const normHeaders = (rows[headerRow] || []).map((h) => norm(h));
+            const dataRows = rows
+              .slice(headerRow + 1)
+              .filter((r) => r && r.some((c) => c != null && c !== ""));
+
+            // Mapeamento de colunas por aliases normalizados
+            const col = (...aliases) =>
+              aliases.reduce((found, alias) => {
+                if (found >= 0) return found;
+                const idx = normHeaders.findIndex((h) => h.includes(alias));
+                return idx >= 0 ? idx : found;
+              }, -1);
+
+            const ci = {
+              nome: col("CLIENTE", "NOME"),
+              tipoPessoa: col("TIPO DE PESSOA", "TIPO PESSOA", "TIPO"),
+              cpfCnpj: col("CPF/CNPJ", "CPF", "CNPJ"),
+              ativo: col("ATIVO"),
+              sexo: col("SEXO"),
+              cidade: col("CIDADE"),
+              estado: col("ESTADO", "UF"),
+              telefone: col("TELEFONE", "CELULAR", "FONE"),
+              email: col("E-MAIL", "EMAIL", "E MAIL"),
+              nascimento: col("NASCIMENTO", "DATA NASC", "DATA DE NASCIMENTO"),
+              profissao: col("PROFISSAO", "PROFISSAO"),
+              vendedor: col("VENDEDOR", "CORRETOR"),
+            };
+
+            const getStr = (row, i) => {
+              if (i < 0 || i >= row.length) return "";
+              const v = row[i];
+              if (v == null || (typeof v === "number" && isNaN(v))) return "";
+              // Se for Date object (campo nascimento), formata como YYYY-MM-DD
+              if (v instanceof Date) {
+                return `${v.getUTCFullYear()}-${String(v.getUTCMonth() + 1).padStart(2, "0")}-${String(v.getUTCDate()).padStart(2, "0")}`;
+              }
+              return String(v).trim();
+            };
+
+            clientImportBuffer = dataRows
+              .map((row) => {
+                const nome = getStr(row, ci.nome).toUpperCase();
+                if (!nome) return null;
+                const ativoRaw = getStr(row, ci.ativo).toUpperCase();
+                const ativo = ["SIM", "ATIVO", "S", "1", "TRUE"].includes(
+                  ativoRaw,
+                )
+                  ? "SIM"
+                  : ativoRaw
+                    ? "NAO"
+                    : "";
+                return {
+                  id: uid(),
+                  nome,
+                  tipoPessoa: getStr(row, ci.tipoPessoa),
+                  cpfCnpj: getStr(row, ci.cpfCnpj),
+                  ativo,
+                  sexo: getStr(row, ci.sexo),
+                  cidade: getStr(row, ci.cidade),
+                  estado: getStr(row, ci.estado),
+                  telefone: getStr(row, ci.telefone),
+                  email: getStr(row, ci.email),
+                  nascimento: getStr(row, ci.nascimento),
+                  profissao: getStr(row, ci.profissao),
+                  vendedor: getStr(row, ci.vendedor),
+                };
+              })
+              .filter(Boolean);
+
+            if (!clientImportBuffer.length) {
+              showToast("Nenhum cliente encontrado na planilha.", "warning");
+              return;
+            }
+
+            showClientImportPreview();
+          } catch (err) {
+            console.error("Erro ao importar clientes:", err);
+            showToast("Erro ao ler a planilha: " + err.message, "error");
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function showClientImportPreview() {
+        const total = clientImportBuffer.length;
+        const comTel = clientImportBuffer.filter((c) => c.telefone).length;
+        const comEmail = clientImportBuffer.filter((c) => c.email).length;
+        const ativos = clientImportBuffer.filter(
+          (c) => c.ativo === "SIM",
+        ).length;
+
+        document.getElementById("clientImportTitle").innerHTML =
+          `<i class="fas fa-users text-primary me-1"></i>
+     <strong>${total}</strong> clientes encontrados &nbsp;·&nbsp;
+     <span class="count-badge">${comTel} com telefone</span>
+     <span class="count-badge ms-1">${comEmail} com e-mail</span>
+     <span class="count-badge ms-1" style="background:var(--success-light);color:var(--success)">${ativos} ativos</span>
+     <span style="font-size:12px; color:var(--warning); margin-left:10px"><i class="fas fa-exclamation-triangle"></i> Esta importação substituirá todos os ${clientsCache.length} clientes existentes</span>`;
+
+        document.getElementById("clientPreviewHead").innerHTML = [
+          "#",
+          "Nome",
+          "CPF/CNPJ",
+          "Telefone",
+          "E-mail",
+          "Cidade/Estado",
+          "Status",
+        ]
+          .map((h) => `<th>${h}</th>`)
+          .join("");
+
+        const body = document.getElementById("clientPreviewBody");
+        body.innerHTML =
+          clientImportBuffer
+            .slice(0, 25)
+            .map(
+              (c, i) => `
+    <tr class="preview-row-new">
+      <td>${i + 1}</td>
+      <td style="font-weight:600">${esc(c.nome)}</td>
+      <td style="font-size:11px">${esc(c.cpfCnpj) || "—"}</td>
+      <td style="font-size:11px">${esc(c.telefone) || "—"}</td>
+      <td style="font-size:11px">${esc(c.email) || "—"}</td>
+      <td style="font-size:11px">${[c.cidade, c.estado].filter(Boolean).join("/") || "—"}</td>
+      <td>${
+        c.ativo === "SIM"
+          ? '<span style="color:var(--success);font-weight:600;font-size:11px">Ativo</span>'
+          : '<span style="color:var(--text-muted);font-size:11px">Inativo</span>'
+      }</td>
+    </tr>`,
+            )
+            .join("") +
+          (total > 25
+            ? `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);font-size:12px;padding:10px">… e mais ${total - 25} clientes</td></tr>`
+            : "");
+
+        document.getElementById("clientImportPreview").style.display = "block";
+        // Scrolla até o preview
+        document
+          .getElementById("clientImportPreview")
+          .scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function cancelClientImport() {
+        clientImportBuffer = [];
+        document.getElementById("clientImportPreview").style.display = "none";
+      }
+
+      async function confirmClientImport() {
+        if (!clientImportBuffer.length) return;
+        const btn = document.getElementById("btnConfirmClientImport");
+        if (btn) btn.disabled = true;
+
+        showToast(
+          `⏳ Importando ${clientImportBuffer.length} clientes…`,
+          "info",
+        );
+
+        try {
+          const res = await fetch("/api/clients/import", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(clientImportBuffer),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            showToast(`✅ ${data.message}`, "success");
+            cancelClientImport();
+            await loadClientsFromServer();
+          } else {
+            const err = await res.json().catch(() => ({}));
+            showToast("Erro: " + (err.error || "falha ao importar"), "error");
+          }
+        } catch (err) {
+          console.error(err);
+          showToast("Erro de conexão ao importar.", "error");
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  SERVICE WORKER
+      // ═══════════════════════════════════════════════════════
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      // ═══════════════════════════════════════════════════════
+      //  INIT
+      // ═══════════════════════════════════════════════════════
+      (async function init() {
+        await requestNotifPermission();
+
+        // Inicializa seletor de período com o MÊS SEGUINTE ao atual
+        const now = new Date();
+        const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+        const curMonth = String(nextMonth.getMonth() + 1).padStart(2, "0");
+        const curYear = String(nextMonth.getFullYear());
+        if (document.getElementById("selectMonth"))
+          document.getElementById("selectMonth").value = curMonth;
+        if (document.getElementById("selectYear"))
+          document.getElementById("selectYear").value = curYear;
+        updatePeriod();
+
+        await Promise.all([loadPoliciesFromServer(), loadClientsFromServer()]);
+        showTab('tab-home'); // Tela inicial com urgentes
+
+        setInterval(checkNotifications, 60 * 60 * 1000);
+      })();
+    </script>
+  </body>
+</html>

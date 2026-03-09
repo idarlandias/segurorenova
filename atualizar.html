@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atualizando Status...</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:#f0f4f8;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+    .card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.12);padding:40px;max-width:560px;width:100%;text-align:center}
+    .icon{font-size:64px;margin-bottom:20px}
+    h1{font-size:22px;font-weight:800;margin-bottom:8px;color:#0f172a}
+    p{color:#64748b;font-size:14px;margin-bottom:24px}
+    .stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:28px}
+    .stat{padding:14px;border-radius:10px;font-size:12px;font-weight:600}
+    .stat-num{font-size:28px;font-weight:800;display:block;margin-bottom:4px}
+    .green{background:#d1fae5;color:#065f46}
+    .red{background:#fee2e2;color:#991b1b}
+    .yellow{background:#fef3c7;color:#92400e}
+    .gray{background:#f3f4f6;color:#374151}
+    .log{background:#f8fafc;border-radius:8px;padding:12px;max-height:220px;overflow-y:auto;text-align:left;font-size:12px;margin-bottom:24px;border:1px solid #e2e8f0}
+    .log-item{padding:4px 0;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;gap:8px}
+    .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .dot-emit{background:#059669}.dot-cancel{background:#dc2626}.dot-calc{background:#d97706}.dot-pend{background:#6b7280}
+    .btn{display:inline-block;background:#1a56db;color:#fff;padding:12px 32px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:none;transition:background .2s}
+    .btn:hover{background:#1e3a8a}
+    .warn{background:#fef3c7;color:#92400e;padding:10px 14px;border-radius:8px;font-size:12px;margin-bottom:16px;text-align:left}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="icon" id="icon">⏳</div>
+  <h1 id="title">Atualizando status das apólices...</h1>
+  <p id="subtitle">Lendo cores da planilha e atualizando o sistema.</p>
+  <div class="stats" id="stats" style="display:none">
+    <div class="stat green"><span class="stat-num" id="numEmit">0</span>Emitidas</div>
+    <div class="stat red"><span class="stat-num" id="numCancel">0</span>Canceladas</div>
+    <div class="stat yellow"><span class="stat-num" id="numCalc">0</span>Calculadas</div>
+    <div class="stat gray"><span class="stat-num" id="numPend">0</span>Pendentes</div>
+  </div>
+  <div id="warnDiv" style="display:none" class="warn"></div>
+  <div class="log" id="log" style="display:none"></div>
+  <button class="btn" id="btnIr" style="display:none" onclick="window.location.href='index.html'">
+    ✅ Abrir o Sistema
+  </button>
+</div>
+
+<script>
+const UPDATES = [{"cliente": "SILVIA ERIKA DE CARVALHO", "seguradora": "BRADESCO", "ramo": "RESIDÊNCIA", "vigenciaFinal": "2026-01-02", "status": "calculado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "SILVIA ERIKA DE CARVALHO", "seguradora": "BRADESCO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-02", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "RAUL PEIXOTO GOMES", "seguradora": "AZUL", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-03", "status": "cancelado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "FRANCISCO JOSE DOS SANTOS PONTES", "seguradora": "ALLIANZ", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-03", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "VALDIR VIANA SILVA", "seguradora": "PORTO SEGURO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-04", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "MARIA LUIZA DE SOUSA DIAS RODRIGUES", "seguradora": "LIBERTY", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-04", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "HILANA CAHINA SANTOS OLIVEIRA", "seguradora": "PORTO SEGURO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-06", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "KAMILLA GADELHA DE OLIVEIRA", "seguradora": "PORTO SEGURO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-06", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "TARCISIO MEDEIROS SA JUNIOR", "seguradora": "AZUL", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-08", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "AMARO JOSE BARROS FONTENELE", "seguradora": "SUHAI", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-08", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "MOACIR TAVARES MARTINS FILHO", "seguradora": "ALIRO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-09", "status": "calculado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "PATRICIO MACHADO DOS SANTOS JUNIOR", "seguradora": "TOKIO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-09", "status": "cancelado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "SABRINA DA SILVA FERREIRA", "seguradora": "ALLIANZ", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-10", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "EUNICE BARROS FONTENELE", "seguradora": "MAPFRE", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-11", "status": "pendente", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "E.M CONSULTORIA ESPORTIVA", "seguradora": "PORTO SEGURO", "ramo": "SEGURO DE EVENTOS", "vigenciaFinal": "2026-01-11", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "TELMA LIMA DOS SANTOS", "seguradora": "ALLIANZ", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-12", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "CONDOMINIO EDIFICIO TERRAZA DEL MAR", "seguradora": "PORTO SEGURO", "ramo": "CONDOMÍNIO", "vigenciaFinal": "2026-01-12", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "MARIA JUCELY ALVES", "seguradora": "ALLIANZ", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-13", "status": "calculado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "MIRLA GOMES SERVOLO", "seguradora": "SUHAI", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-14", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "CAMILA SILVA DO NASCIMENTO", "seguradora": "MAPFRE", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-14", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "INTI CAMPOS SALLES RODRIGUES", "seguradora": "LIBERTY", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-14", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "EMANUEL BRUNO PEIXOTO MOTA", "seguradora": "AZUL", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-14", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "CARBON SERVICOS DE INTERNET LTDA", "seguradora": "BRADESCO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-14", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "MARCOS ANTONIO FIGUEIREDO GARCIA", "seguradora": "MITSUI", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-15", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "LAERCIO CAVALCANTE DO NASCIMENTO", "seguradora": "BRADESCO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-15", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "LAERCIO CAVALCANTE DO NASCIMENTO", "seguradora": "BRADESCO", "ramo": "RESIDÊNCIA", "vigenciaFinal": "2026-01-15", "status": "calculado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "FABIO GALIZA TELES", "seguradora": "TOKIO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-15", "status": "cancelado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "FRANCISCO JOSENILDO DE SOUSA", "seguradora": "ALLIANZ", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-17", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "ISADORA MARGARETE GUIMARAES DA SILVA", "seguradora": "AZUL", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-17", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "JOSE ILDEMAR SOUSA CORDEIRO", "seguradora": "BRADESCO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-17", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "FRANCISCO JONAS ARAUJO LIMA", "seguradora": "TOKIO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-18", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "JORDANA VASCONCELOS VALENTE DA CONCEICAO", "seguradora": "HDI", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-18", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "JORDANA VASCONCELOS VALENTE DA CONCEICAO", "seguradora": "HDI", "ramo": "RESIDÊNCIA", "vigenciaFinal": "2026-01-18", "status": "cancelado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "CRISLENE DANTAS DE MELO", "seguradora": "ALLIANZ", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-19", "status": "cancelado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "FRANCISCO JOSE PINTO PEREIRA", "seguradora": "MAPFRE", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-19", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "TERESA TEIXEIRA DA SILVA", "seguradora": "ALLIANZ", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-19", "status": "pendente", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "BRUNA FABRICIA BARBOZA LEITÃO", "seguradora": "PORTO SEGURO", "ramo": "SEGURO VIAGEM", "vigenciaFinal": "2026-01-19", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "ROBERVANIA SOUZA DA SILVA", "seguradora": "BRADESCO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-20", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "CARLOS ROMULO SILVEIRA", "seguradora": "TOKIO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-20", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "ETHELLANGIA SILVA MOTA TIPO", "seguradora": "HDI", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-20", "status": "cancelado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "FRANCY MARA LEITE COELHO", "seguradora": "HDI", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-20", "status": "calculado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "CARLOS ANTONIO LIMA RABELO", "seguradora": "SUHAI", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-20", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "VALDERY RODRIGUES MONTE JUNIOR", "seguradora": "ALIRO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-21", "status": "pendente", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "WJ CHAVES COMERCIO DE COMBUSTIVEIS LTDA", "seguradora": "LIBERTY", "ramo": "VG/APC", "vigenciaFinal": "2026-01-21", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "MARIA DE FATIMA DO MONTE NOBRE", "seguradora": "MAPFRE", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-22", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "FEIJAO & SOARES EMBALAGENS LTDA", "seguradora": "TOKIO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-23", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "ANTONIO HELIO REGIS DAS CHAGAS", "seguradora": "ALLIANZ", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-23", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "JEAN MENEZES PIMENTEL", "seguradora": "ALIRO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-23", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "CARLOS GUILHERME GOMES BARROS", "seguradora": "ITAÚ", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-23", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "RODRIGO CUBAS LEY", "seguradora": "LIBERTY", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-24", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "JOSE TEIXEIRA MELO NETO", "seguradora": "ALLIANZ", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-25", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "JORGE LUIS PINHEIRO TEMOTEO", "seguradora": "ALLIANZ", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-25", "status": "cancelado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "ROCICLEA DE ARAUJO PEREIRA", "seguradora": "TOKIO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-25", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "ELISABETH MARIA DE FARIA CARVALHO ROCHA", "seguradora": "TOKIO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-27", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "FRANCISCO JOSE PEREIRA DE OLIVEIRA", "seguradora": "MITSUI", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-28", "status": "pendente", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "PEDRO HENRIQUE CAMPOS FERREIRA DE ALMEIDA", "seguradora": "TOKIO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-28", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "SAMARA DE SOUSA RAMOS", "seguradora": "HDI", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-28", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "FRANCISCO JOSE PINTO PEREIRA", "seguradora": "HDI", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-29", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "REGINA DAUCIA DEO. BRAGA", "seguradora": "HDI", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-29", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "SERGIO HENRIQUE DE OLIVEIRA", "seguradora": "ALIRO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-30", "status": "pendente", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "AMANDA DO NASCIMENTO HOLANDA", "seguradora": "MAPFRE", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-31", "status": "cancelado", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "ARTHUR PARAIZO DE LIMA", "seguradora": "ZURICH", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-31", "status": "emitido", "updatedAt": "2026-02-27T15:27:42.075838"}, {"cliente": "FRANCISCO CARLOS RIBEIRO RODRIGUES JUNIO", "seguradora": "BRADESCO", "ramo": "AUTOMOVEL", "vigenciaFinal": "2026-01-31", "status": "pendente", "updatedAt": "2026-02-27T15:27:42.075838"}];
+const STORAGE_KEY = 'prodelphos_v1';
+
+function normStr(s) {
+  return String(s||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+}
+
+async function run() {
+  let policies = [];
+  try { 
+    const res = await fetch('/api/policies');
+    if (res.ok) policies = await res.json();
+  } catch(e) { console.error(e); }
+
+  if (!policies.length) {
+    document.getElementById('icon').textContent = '⚠️';
+    document.getElementById('title').textContent = 'Nenhuma apólice encontrada!';
+    document.getElementById('subtitle').textContent = 'Importe primeiro a planilha no sistema e depois abra esta página.';
+    document.getElementById('btnIr').style.display = 'inline-block';
+    return;
+  }
+
+  const now = new Date().toISOString();
+  let nEmit=0, nCancel=0, nCalc=0, nPend=0, nMiss=0;
+  const logLines = [];
+
+  // Índice de busca: chave 4 (com ramo) e chave 3 (sem ramo, fallback)
+  const byKey4 = {}, byKey3 = {};
+  policies.forEach((p, i) => {
+    const k4 = normStr(p.cliente)+'|'+normStr(p.seguradora)+'|'+normStr(p.ramo)+'|'+p.vigenciaFinal;
+    const k3 = normStr(p.cliente)+'|'+normStr(p.seguradora)+'|'+p.vigenciaFinal;
+    if (!byKey4[k4]) byKey4[k4] = [];
+    byKey4[k4].push(i);
+    if (!byKey3[k3]) byKey3[k3] = [];
+    byKey3[k3].push(i);
+  });
+
+  const updated = new Set();
+
+  UPDATES.forEach(u => {
+    // pendente = sem cor, já é o default, mas ainda atualizamos caso já tenha sido alterado antes
+    const k4 = normStr(u.cliente)+'|'+normStr(u.seguradora)+'|'+normStr(u.ramo)+'|'+u.vigenciaFinal;
+    const k3 = normStr(u.cliente)+'|'+normStr(u.seguradora)+'|'+u.vigenciaFinal;
+
+    let idxList = byKey4[k4];
+    if (!idxList || !idxList.length) idxList = byKey3[k3];
+
+    const idx = idxList ? idxList.find(i => !updated.has(i)) : undefined;
+
+    if (idx !== undefined) {
+      policies[idx].status = u.status;
+      policies[idx].updatedAt = now;
+      updated.add(idx);
+      const iconMap = { emitido:'🟢', cancelado:'🔴', calculado:'🟡', pendente:'⚪' };
+      const labelMap = { emitido:'Emitido', cancelado:'Cancelado', calculado:'Calculado', pendente:'Pendente' };
+      logLines.push({ status: u.status, icon: iconMap[u.status]||'⚪', label: labelMap[u.status]||u.status, cliente: u.cliente, seg: u.seguradora, ramo: u.ramo });
+      if (u.status==='emitido') nEmit++;
+      else if (u.status==='cancelado') nCancel++;
+      else if (u.status==='calculado') nCalc++;
+    } else {
+      nMiss++;
+      logLines.push({ status:'miss', icon:'⚠️', label:'Não encontrado', cliente:u.cliente, seg:u.seguradora, ramo:u.ramo });
+    }
+  });
+
+  nPend = policies.filter(p => p.status==='pendente').length;
+  
+  // Atualiza no banco de dados
+  const toUpdate = Array.from(updated).map(i => policies[i]);
+  for (const p of toUpdate) {
+    try {
+      await fetch('/api/policies/' + p.id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(p)
+      });
+    } catch (e) {
+      console.error('Erro ao atualizar apólice', p.id, e);
+    }
+  }
+
+  document.getElementById('icon').textContent = nMiss===0 ? '✅' : '⚠️';
+  document.getElementById('title').textContent = 'Status atualizado com sucesso!';
+  document.getElementById('subtitle').textContent = policies.length + ' apólices processadas — Planilha Janeiro/2026.';
+  document.getElementById('numEmit').textContent = nEmit;
+  document.getElementById('numCancel').textContent = nCancel;
+  document.getElementById('numCalc').textContent = nCalc;
+  document.getElementById('numPend').textContent = nPend;
+  document.getElementById('stats').style.display = 'grid';
+
+  if (nMiss > 0) {
+    const w = document.getElementById('warnDiv');
+    w.style.display='block';
+    w.textContent = '⚠️ ' + nMiss + ' registro(s) não encontrado(s) — verifique se a importação foi feita corretamente.';
+  }
+
+  const logEl = document.getElementById('log');
+  logEl.style.display = 'block';
+  logEl.innerHTML = logLines.map(l => {
+    const cls = l.status==='emitido'?'dot-emit': l.status==='cancelado'?'dot-cancel': l.status==='calculado'?'dot-calc':'dot-pend';
+    return '<div class="log-item"><span class="dot '+cls+'"></span><span>'+l.icon+' <strong>'+escHtml(l.cliente)+'</strong> — '+escHtml(l.seg)+' / '+escHtml(l.ramo)+'</span></div>';
+  }).join('');
+
+  document.getElementById('btnIr').style.display = 'inline-block';
+}
+
+function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+window.onload = () => setTimeout(run, 400);
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (contém credenciais!)
+.env
+.env.local
+.env.production
+
+# Banco de dados
+*.db
+*.sqlite
+*.sqlite3
+
+# Arquivos Excel com dados reais de clientes
+*.xlsx
+*.xls
+*.csv
+
+# Arquivos temporários e de sistema
+*.tmp
+nul
+*.log
+*.bat
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Prisma generated
+prisma-client/
+/generated/
+
+# Backups
+backups/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code
+.claude/
+
+# PDFs de teste
+dummy.pdf

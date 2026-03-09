@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Cliente {
+  id         String   @id @default(uuid())
+  nome       String
+  tipoPessoa String?
+  cpfCnpj    String?
+  ativo      String?
+  sexo       String?
+  cidade     String?
+  estado     String?
+  telefone   String?
+  email      String?
+  nascimento String?
+  profissao  String?
+  vendedor   String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Apolice {
+  id              String   @id @default(uuid())
+  cliente         String
+  seguradora      String
+  ramo            String
+  vigenciaFinal   String
+  vigenciaInicial String
+  premioTotal     Float
+  comissao        Float
+  item            String?
+  // Dados da apólice
+  numeroApolice   String?
+  codigoCI        String?
+  // Dados do veículo (seguro de automóvel)
+  placa           String?
+  marca           String?
+  modelo          String?
+  anoVeiculo      String?
+  chassi          String?
+  renavam         String?
+  cor             String?
+  // Dados pessoais do cliente
+  endereco        String?
+  cep             String?
+  telefone        String?
+  email           String?
+  vendedor        String?
+  observacoes     String?
+  status          String   @default("pendente")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
